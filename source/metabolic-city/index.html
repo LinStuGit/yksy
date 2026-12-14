@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>代谢之城 · 乙酰-CoA 失踪案 | 生化代谢剧本杀</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;800;900&family=Inter:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#0b0a16; --bg2:#121024; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
+  --txt:#ece9ff; --sub:#b6b0d6; --mute:#857fa8;
+  --purple:#8b5cf6; --purple2:#6f2dbd; --violet:#a78bfa; --cyan:#38e1ff; --amber:#ffc857;
+  --green:#4ade80; --pink:#f472b6; --red:#fb7185; --blue:#60a5fa; --orange:#fb923c; --teal:#2dd4bf;
+  --shadow:0 24px 70px rgba(0,0,0,.5);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC","Inter",-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--txt); line-height:1.7; -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 520px at 12% -8%, rgba(139,92,246,.20), transparent 60%),
+    radial-gradient(820px 520px at 92% 0%, rgba(56,225,255,.12), transparent 58%),
+    radial-gradient(700px 600px at 50% 118%, rgba(111,45,189,.18), transparent 60%);
+  background-attachment:fixed; min-height:100vh;
+}
+h1,h2,h3,h4,.serif{font-family:"Noto Serif SC","Noto Sans SC",serif; letter-spacing:.01em}
+a{color:var(--cyan);text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::selection{background:rgba(139,92,246,.45)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+/* ---------- nav ---------- */
+header.nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px);
+  background:rgba(11,10,22,.72);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1180px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;white-space:nowrap;cursor:pointer}
+.brand .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--purple),var(--cyan));color:#0b0a16;font-weight:900;font-size:18px;
+  box-shadow:0 6px 18px rgba(139,92,246,.45)}
+.brand small{display:block;font-size:10.5px;color:var(--mute);font-weight:500;letter-spacing:.14em}
+.nav-links{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links button{white-space:nowrap;padding:7px 12px;border-radius:10px;font-size:13.5px;color:var(--sub);transition:.18s}
+.nav-links button:hover{color:#fff;background:var(--panel2)}
+.nav-links button.on{color:#fff;background:linear-gradient(135deg,rgba(139,92,246,.9),rgba(111,45,189,.9));box-shadow:0 6px 16px rgba(111,45,189,.4)}
+.nav-tour{white-space:nowrap;padding:8px 14px;border-radius:11px;font-size:13px;font-weight:700;
+  background:linear-gradient(135deg,#ffc857,#fb923c);color:#241500;box-shadow:0 8px 22px rgba(251,146,60,.35)}
+/* ---------- generic ---------- */
+main{padding:34px 0 90px;min-height:70vh}
+.view{display:none;animation:fade .45s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.22em;color:var(--violet);
+  text-transform:uppercase;font-weight:700;margin-bottom:14px}
+.eyebrow::before{content:"";width:26px;height:2px;background:linear-gradient(90deg,var(--purple),transparent)}
+.h-title{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.25;margin-bottom:14px}
+.h-sub{color:var(--sub);font-size:15.5px;max-width:760px}
+.lead{color:var(--sub);font-size:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px;backdrop-filter:blur(8px)}
+.card h3{font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:13px;font-weight:700;font-size:15px;
+  transition:.2s;border:1px solid transparent}
+.btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;box-shadow:0 12px 30px rgba(111,45,189,.45)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(139,92,246,.55)}
+.btn-ghost{background:var(--panel2);border-color:var(--line2);color:var(--txt)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+.btn-amber{background:linear-gradient(135deg,#ffc857,#fb923c);color:#241500;box-shadow:0 12px 30px rgba(251,146,60,.35)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:3px 10px;border-radius:999px;font-weight:600;
+  background:rgba(139,92,246,.16);color:#d6c8ff;border:1px solid rgba(139,92,246,.3)}
+.tag.cyan{background:rgba(56,225,255,.12);color:#a8f0ff;border-color:rgba(56,225,255,.3)}
+.tag.green{background:rgba(74,222,128,.12);color:#b6f5cf;border-color:rgba(74,222,128,.3)}
+.tag.amber{background:rgba(255,200,87,.13);color:#ffe3a3;border-color:rgba(255,200,87,.32)}
+.tag.red{background:rgba(251,113,133,.13);color:#ffc2cb;border-color:rgba(251,113,133,.32)}
+.tag.pink{background:rgba(244,114,182,.13);color:#ffc6e4;border-color:rgba(244,114,182,.32)}
+.muted{color:var(--mute)} .sub{color:var(--sub)} .small{font-size:13px} .tiny{font-size:12px}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+.center{text-align:center}
+hr.sep{border:none;border-top:1px dashed var(--line2);margin:20px 0}
+/* ---------- hero ---------- */
+.hero{position:relative;border-radius:26px;padding:clamp(30px,5vw,58px);overflow:hidden;
+  background:linear-gradient(150deg,rgba(139,92,246,.20),rgba(18,16,36,.6) 45%,rgba(56,225,255,.10));
+  border:1px solid var(--line2);box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:38px 38px;mask-image:radial-gradient(circle at 70% 20%,#000,transparent 75%)}
+.hero h1{font-size:clamp(30px,5.4vw,52px);font-weight:900;line-height:1.18;margin:16px 0 18px;position:relative}
+.hero h1 .grad{background:linear-gradient(90deg,#c4b5fd,#38e1ff 60%,#ffc857);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:720px;color:var(--sub);font-size:16px;position:relative}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;position:relative}
+.hero-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;position:relative}
+.stat b{font-size:26px;font-weight:900;display:block;background:linear-gradient(90deg,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:12.5px;color:var(--mute)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:22px;margin-top:22px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.casefile{background:rgba(10,8,22,.55);border:1px solid var(--line);border-radius:16px;padding:20px}
+.casefile h4{font-size:14px;letter-spacing:.12em;color:var(--amber);margin-bottom:12px}
+.casefile li{list-style:none;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px;color:var(--sub);display:flex;gap:10px}
+.casefile li:last-child{border-bottom:none}
+.casefile li::before{content:"▸";color:var(--purple);font-weight:900}
+/* ---------- select characters ---------- */
+.char-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:960px){.char-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.char-grid{grid-template-columns:1fr}}
+.char-card{position:relative;text-align:left;border-radius:20px;padding:22px;border:1px solid var(--line);
+  background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.02));transition:.22s;overflow:hidden;cursor:pointer}
+.char-card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--cc,var(--purple))}
+.char-card:hover{transform:translateY(-5px);border-color:var(--cc,var(--purple));box-shadow:0 20px 44px rgba(0,0,0,.45)}
+.char-card.sel{border-color:var(--cc,var(--purple));box-shadow:0 0 0 1px var(--cc,var(--purple)),0 22px 50px rgba(0,0,0,.5)}
+.char-card .avatar{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;font-size:26px;margin-bottom:14px;
+  background:color-mix(in srgb,var(--cc) 20%,transparent);border:1px solid color-mix(in srgb,var(--cc) 45%,transparent)}
+.char-card h3{font-size:18px;margin-bottom:2px}
+.char-card .en{font-size:12px;color:var(--mute);letter-spacing:.04em;margin-bottom:10px}
+.char-card .tagline{font-size:13.5px;color:var(--sub);min-height:42px}
+.char-card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.char-card .go{font-size:13px;font-weight:700;color:var(--cc,var(--violet))}
+/* ---------- script page ---------- */
+.script-layout{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:start}
+@media(max-width:900px){.script-layout{grid-template-columns:1fr}}
+.char-switch{display:flex;flex-direction:column;gap:8px;position:sticky;top:78px}
+@media(max-width:900px){.char-switch{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}}
+.cs-btn{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:13px;border:1px solid var(--line);
+  background:var(--panel);font-size:13.5px;color:var(--sub);white-space:nowrap;transition:.18s;text-align:left}
+.cs-btn .dot{width:10px;height:10px;border-radius:50%;background:var(--cc)}
+.cs-btn.on{color:#fff;border-color:var(--cc);background:color-mix(in srgb,var(--cc) 16%,transparent)}
+.script-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.script-head .avatar{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;font-size:36px;
+  background:color-mix(in srgb,var(--cc) 20%,transparent);border:1px solid color-mix(in srgb,var(--cc) 45%,transparent)}
+.script-head h2{font-size:26px}
+.sec-block{margin-bottom:18px}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800;margin-bottom:12px}
+.sec-title .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:15px;
+  background:rgba(139,92,246,.18);border:1px solid rgba(139,92,246,.3)}
+.flip{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:10px;overflow:hidden}
+.flip>button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;text-align:left;font-weight:700;font-size:14.5px}
+.flip>button .arr{transition:.25s;color:var(--mute)}
+.flip.open>button .arr{transform:rotate(180deg)}
+.flip .body{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.flip.open .body{max-height:1400px}
+.flip .inner{padding:0 16px 16px;color:var(--sub);font-size:14.3px}
+.clue-kind{font-size:11px;font-weight:800;letter-spacing:.08em;padding:2px 9px;border-radius:999px}
+.k-self{background:rgba(251,113,133,.16);color:#ffc2cb}
+.k-truth{background:rgba(74,222,128,.16);color:#b6f5cf}
+.k-exclude{background:rgba(56,225,255,.14);color:#a8f0ff}
+.know-row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.know-row:last-child{border-bottom:none}
+.know-row .k{color:var(--violet);font-weight:700}
+@media(max-width:600px){.know-row{grid-template-columns:1fr;gap:3px}}
+/* ---------- map ---------- */
+.map-layout{display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:start}
+@media(max-width:900px){.map-layout{grid-template-columns:1fr}}
+.mod-tabs{display:flex;flex-direction:column;gap:7px;position:sticky;top:78px}
+@media(max-width:900px){.mod-tabs{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px}}
+.mod-tab{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+  background:var(--panel);font-size:13.3px;color:var(--sub);white-space:nowrap;text-align:left}
+.mod-tab .n{width:24px;height:24px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:900;
+  background:color-mix(in srgb,var(--mc) 20%,transparent);color:var(--mc)}
+.mod-tab.on{color:#fff;border-color:var(--mc);background:color-mix(in srgb,var(--mc) 14%,transparent)}
+.tca-hub{border-radius:20px;padding:24px;margin-bottom:20px;position:relative;overflow:hidden;
+  background:linear-gradient(140deg,rgba(255,200,87,.12),rgba(139,92,246,.10));border:1px solid rgba(255,200,87,.3)}
+.tca-hub h3{color:#ffe3a3}
+.chain{position:relative;padding-left:26px}
+.chain::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(var(--mc,var(--purple)),transparent)}
+.step{position:relative;padding:0 0 14px 18px}
+.step::before{content:"";position:absolute;left:-24px;top:7px;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--mc,var(--purple));box-shadow:0 0 0 3px rgba(255,255,255,.03)}
+.step-btn{width:100%;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:13px;padding:12px 14px;transition:.18s}
+.step-btn:hover{border-color:var(--mc,var(--purple));background:rgba(255,255,255,.06)}
+.step-btn .rx{font-size:14.5px;font-weight:700;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.step-btn .rx .arrow{color:var(--mc,var(--purple));font-weight:900}
+.step-btn .en{font-size:12px;color:var(--mute);margin-top:3px}
+.step-btn .meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chip{font-size:11.5px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--sub)}
+.chip.enz{color:#d6c8ff;border-color:rgba(139,92,246,.35);background:rgba(139,92,246,.12)}
+.chip.co{color:#ffe3a3;border-color:rgba(255,200,87,.3);background:rgba(255,200,87,.1)}
+.step-detail{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.step.open .step-detail{max-height:420px}
+.step-detail .inner{padding:10px 14px 4px;font-size:13.3px;color:var(--sub);border-left:2px solid var(--mc,var(--purple));margin:6px 0 0 4px}
+.group-title{font-size:14px;font-weight:800;color:var(--mc,var(--violet));margin:18px 0 12px;display:flex;align-items:center;gap:9px}
+.group-title::after{content:"";flex:1;height:1px;background:var(--line)}
+/* ---------- regulation ---------- */
+.switcher{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+@media(max-width:760px){.switcher{grid-template-columns:1fr}}
+.hormone{border-radius:18px;padding:22px;border:1px solid var(--line);cursor:pointer;transition:.2s;background:var(--panel)}
+.hormone.on{border-color:var(--hc);box-shadow:0 0 0 1px var(--hc),0 18px 44px rgba(0,0,0,.4)}
+.hormone h3{font-size:19px;margin-bottom:6px}
+.hormone .hdesc{font-size:13.5px;color:var(--sub);margin-bottom:14px}
+.eff{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.6px}
+.eff:last-child{border:none}
+.dir{flex:none;font-size:11px;font-weight:900;padding:2px 8px;border-radius:7px;margin-top:2px}
+.dir.up{background:rgba(74,222,128,.16);color:#86efac}
+.dir.down{background:rgba(251,113,133,.16);color:#fda4af}
+.dir.flat{background:rgba(255,255,255,.08);color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:13.6px}
+th,td{padding:12px 13px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.05em;color:var(--mute);font-weight:700;background:rgba(255,255,255,.03)}
+td .en{color:var(--mute);font-size:12px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+/* ---------- links ---------- */
+.link-node{display:flex;gap:14px;padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--panel);transition:.2s}
+.link-node:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.link-node .ic{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:20px;
+  background:rgba(56,225,255,.12);border:1px solid rgba(56,225,255,.3)}
+.link-node h4{font-size:15px;margin-bottom:3px}
+.link-node p{font-size:13.3px;color:var(--sub)}
+/* ---------- clues ---------- */
+.round-head{display:flex;align-items:center;gap:14px;margin:26px 0 16px}
+.round-badge{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:18px;
+  background:linear-gradient(135deg,var(--purple),var(--purple2));box-shadow:0 10px 24px rgba(111,45,189,.4)}
+.round-head h3{font-size:19px}
+.clue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.clue-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.clue-grid{grid-template-columns:1fr}}
+.clue-card{border:1px solid var(--line);border-radius:15px;padding:18px;background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.02));cursor:pointer;transition:.2s;min-height:120px;position:relative}
+.clue-card:hover{transform:translateY(-3px);border-color:var(--amber)}
+.clue-card .q{font-size:13.5px;color:var(--mute);margin-bottom:8px}
+.clue-card .a{font-size:14.3px;font-weight:600;display:none}
+.clue-card.open .a{display:block;animation:fade .3s}
+.clue-card .flip-hint{position:absolute;bottom:12px;right:14px;font-size:11px;color:var(--mute)}
+.clue-card.open .flip-hint{display:none}
+/* ---------- vote ---------- */
+.vote-opt{display:flex;gap:14px;align-items:flex-start;width:100%;text-align:left;padding:16px 18px;border-radius:15px;
+  border:1px solid var(--line);background:var(--panel);margin-bottom:12px;transition:.18s}
+.vote-opt:hover{border-color:var(--purple)}
+.vote-opt.sel{border-color:var(--purple);background:rgba(139,92,246,.14);box-shadow:0 0 0 1px var(--purple)}
+.vote-opt .radio{width:20px;height:20px;flex:none;border-radius:50%;border:2px solid var(--line2);margin-top:2px;position:relative}
+.vote-opt.sel .radio{border-color:var(--purple)}
+.vote-opt.sel .radio::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--purple)}
+.vote-opt h4{font-size:15.5px;margin-bottom:3px}
+.vote-opt p{font-size:13.3px;color:var(--sub)}
+.verdict{border-radius:18px;padding:24px;margin-top:20px;display:none}
+.verdict.show{display:block;animation:fade .4s}
+.verdict.good{background:linear-gradient(140deg,rgba(74,222,128,.14),rgba(74,222,128,.04));border:1px solid rgba(74,222,128,.4)}
+.verdict.bad{background:linear-gradient(140deg,rgba(251,113,133,.13),rgba(251,113,133,.04));border:1px solid rgba(251,113,133,.4)}
+/* ---------- ending ---------- */
+.timeline{position:relative;padding-left:30px}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--amber),var(--purple))}
+.tl-item{position:relative;padding:0 0 18px 16px}
+.tl-item::before{content:"";position:absolute;left:-27px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--amber)}
+.tl-item b{color:#ffe3a3}
+.glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:760px){.glossary{grid-template-columns:1fr}}
+.glossary div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:13.3px}
+.glossary b{color:var(--cyan)}
+/* ---------- tour ---------- */
+.tour-bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);z-index:90;width:min(720px,92vw);
+  background:rgba(20,16,40,.96);border:1px solid var(--purple);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);transition:transform .35s}
+.tour-bar.show{transform:translateX(-50%) translateY(0)}
+.tour-bar .tt{font-size:12px;color:var(--violet);font-weight:800;letter-spacing:.1em;margin-bottom:6px}
+.tour-bar .tc{font-size:14.3px;color:var(--txt);margin-bottom:13px}
+.tour-bar .tb{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tour-dots{display:flex;gap:6px}
+.tour-dots i{width:7px;height:7px;border-radius:50%;background:var(--line2)}
+.tour-dots i.on{background:var(--purple);width:18px;border-radius:4px}
+.tour-spot{outline:2px solid var(--amber)!important;outline-offset:3px;border-radius:14px;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,200,87,.5)}50%{box-shadow:0 0 0 9px rgba(255,200,87,0)}}
+/* toast */
+.toast{position:fixed;top:74px;left:50%;transform:translateX(-50%) translateY(-20px);z-index:120;background:linear-gradient(135deg,#1f1840,#2a1f55);
+  border:1px solid var(--purple);padding:12px 20px;border-radius:13px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:12.5px;text-align:center}
+.kbd{font-family:Inter,monospace;font-size:11px;background:rgba(255,255,255,.08);border:1px solid var(--line2);border-radius:6px;padding:1px 7px}
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .view{scroll-margin-top:70px}
+  .hero{padding:clamp(24px,5vw,40px)}
+  .hero-grid{gap:18px}
+  .card{padding:20px}
+  .tca-hub{padding:20px}
+  .tbl-wrap{-webkit-overflow-scrolling:touch}
+}
+@media (max-width:760px){
+  html{-webkit-text-size-adjust:100%}
+  body{background-attachment:scroll}
+  .wrap{padding:0 16px}
+  header.nav{position:relative}
+  .nav-inner{padding:8px 16px;gap:8px;flex-wrap:wrap}
+  .brand{font-size:14px}
+  .brand .logo{width:30px;height:30px;border-radius:9px;font-size:16px}
+  .brand small{font-size:9px}
+  .nav-tour{padding:7px 10px;font-size:12px}
+  .nav-links{order:3;flex-basis:100%;width:100%;flex-wrap:wrap;overflow:visible;justify-content:center;gap:2px;padding-bottom:2px}
+  .nav-links button{padding:5px 9px;font-size:12.5px}
+  main{padding:24px 0 70px;min-height:auto}
+  .hero{border-radius:20px}
+  .hero h1{font-size:clamp(26px,7vw,36px)}
+  .hero p{font-size:14px}
+  .hero-stats{gap:16px 20px;margin-top:24px}
+  .stat b{font-size:22px}
+  .hero-actions{gap:10px}
+  .hero-actions .btn{flex:1 1 auto;justify-content:center;padding:11px 14px;font-size:14px}
+  .grid.g2,.grid.g3,.grid.g4{grid-template-columns:1fr}
+  .char-grid{grid-template-columns:1fr}
+  .char-card{padding:18px}
+  .card{padding:18px}
+  .casefile{padding:18px}
+  .script-head .avatar{width:56px;height:56px;font-size:28px}
+  .script-head h2{font-size:22px}
+  .know-row{grid-template-columns:1fr;gap:2px}
+  .map-layout{grid-template-columns:1fr}
+  .mod-tabs{top:auto;-webkit-overflow-scrolling:touch}
+  .mod-tabs,.char-switch{scrollbar-width:none}
+  .mod-tabs::-webkit-scrollbar,.char-switch::-webkit-scrollbar{display:none}
+  .tca-hub{padding:18px;border-radius:16px}
+  .step{padding-left:14px}
+  .step::before{left:-22px}
+  .step-btn{padding:11px 12px}
+  .step.open .step-detail{max-height:1600px}
+  .switcher{grid-template-columns:1fr}
+  .hormone{padding:18px}
+  th,td{padding:10px 11px;font-size:12.8px}
+  .clue-grid{grid-template-columns:1fr}
+  .clue-card{padding:15px;min-height:auto}
+  .vote-opt{padding:14px}
+  .verdict{padding:18px}
+  .glossary{grid-template-columns:1fr}
+  .tour-bar{width:calc(100vw - 24px);bottom:10px;padding:12px 14px}
+  .tour-bar .tb{flex-direction:column;align-items:stretch}
+  .tour-dots{justify-content:center;margin-bottom:2px}
+  .tour-bar .tb>div:last-child{display:flex}
+  .tour-bar .tb>div:last-child .btn{flex:1;justify-content:center;padding:9px 6px;font-size:13px}
+  .toast{max-width:calc(100vw - 32px);text-align:center;top:16px}
+  footer{padding:20px 16px;line-height:1.8}
+}
+@media (max-width:480px){
+  .wrap{padding:0 12px}
+  .nav-inner{padding:7px 12px}
+  .brand small{display:none}
+  .nav-tour{font-size:0;padding:8px 11px}
+  .nav-tour::after{content:"▶ 导览";font-size:12px}
+  .nav-links button{padding:6px 9px;font-size:12px}
+  .hero h1{font-size:clamp(24px,7.5vw,32px)}
+  .hero-stats{gap:14px 18px}
+  .stat b{font-size:20px}
+  .btn{font-size:14px;padding:11px 16px}
+  .card,.casefile,.hormone,.tca-hub{padding:15px}
+  .h-title{font-size:24px}
+  .h-sub{font-size:14px}
+  .step-btn .rx{font-size:13.5px}
+  .chip{font-size:10.5px;padding:2px 7px}
+  .round-badge{width:40px;height:40px;font-size:16px}
+  .round-head{gap:10px}
+  .round-head h3{font-size:17px}
+  .tour-bar .tb>div:last-child .btn{font-size:12px;padding:8px 4px}
+}
+@media (max-width:360px){
+  .hero-actions{flex-direction:column}
+  .hero-actions .btn{width:100%}
+  .hero-stats{display:grid;grid-template-columns:repeat(2,1fr)}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .nav{position:static}
+  .mod-tabs,.char-switch{position:static}
+  .tour-bar{bottom:8px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand" data-go="home">
+      <span class="logo">酶</span>
+      <span><span style="display:block">代谢之城</span><small>METABOLIC MURDER</small></span>
+    </div>
+    <nav class="nav-links" id="navLinks"></nav>
+    <button class="nav-tour" id="tourBtn">▶ 3分钟导览</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ============ 首页 ============ -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <span class="eyebrow">生化代谢 · 互动剧本杀 / 课堂展示</span>
+      <h1>乙酰-CoA 失踪案<br><span class="grad">谁在一夜之间关掉了代谢之城的能量中枢？</span></h1>
+      <p>深夜，线粒体警报响彻全城：ATP 骤降、血糖飙升、酮体堆积、呼吸出现烂苹果味。六大通路执政官被紧急召集。你将自由选择角色，翻阅各自的秘密与线索，在完整的代谢网络中推理出真正的"总开关"。</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-go="select">🎭 自由选角，开始推理</button>
+        <button class="btn btn-amber" id="heroTour">⚡ 3分钟快速演示</button>
+        <button class="btn btn-ghost" data-go="map">🧬 先看完整通路图</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>8</b><span>大代谢模块</span></div>
+        <div class="stat"><b>6</b><span>可扮演角色</span></div>
+        <div class="stat"><b>60+</b><span>关键反应与酶</span></div>
+        <div class="stat"><b>3</b><span>轮线索推理</span></div>
+      </div>
+    </div>
+
+    <div class="hero-grid mt24">
+      <div class="card">
+        <h3>📖 案件背景</h3>
+        <p class="lead">代谢之城以 <b style="color:#ffe3a3">乙酰-CoA</b> 为中央枢纽，碳水、脂质、氨基酸、核苷酸四大部门在此交汇。一夜之间，中枢输出紊乱：糖酵解与糖原合成被压制，脂肪大量动员、酮体涌入血液，蛋白质被拆解、尿素升高，而 ATP 仍在下降。</p>
+        <p class="lead mt12">六位执政官各执一词。有人怀疑糖酵解的限速酶被下毒，有人指向脂代谢的"酮体毒素"，还有人咬定尿素循环或核苷酸合成出了故障。<b style="color:#c4b5fd">真相只有一个：这不是某个酶的突变，而是激素总开关被拨到了"饥饿/应激"模式。</b></p>
+        <div class="mt16" style="display:flex;gap:10px;flex-wrap:wrap">
+          <span class="tag red">高血糖</span><span class="tag red">酮症</span><span class="tag red">代谢性酸中毒</span>
+          <span class="tag amber">胰岛素↓</span><span class="tag amber">胰高血糖素↑</span><span class="tag cyan">Kussmaul 呼吸</span>
+        </div>
+      </div>
+      <div class="casefile">
+        <h4>🕵 本局玩法（约 45–60 分钟 / 演示 3 分钟）</h4>
+        <ul>
+          <li>自由选择 1 名执政官，阅读公开身份、隐藏秘密与个人任务</li>
+          <li>在「通路图」中点击任意反应，查看酶、辅酶与考点</li>
+          <li>三轮公共线索，逐步排除"酶缺陷"的误导</li>
+          <li>投票指认元凶，揭晓激素失衡与 DKA 机制</li>
+          <li>复盘对照：氧化/合成调控、通路互联、中英术语</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid g3 mt24">
+      <div class="card"><h3>🧬 完整通路</h3><p class="small sub">糖酵解、糖原与 PPP、核苷酸、脂肪酸氧化/合成、TAG 与胆固醇、氨基酸碳骨架、酮体与奇数链、尿素循环，外加 TCA 中枢，全部可点击。</p><button class="btn btn-ghost mt12" data-go="map">进入通路图 →</button></div>
+      <div class="card"><h3>⚖️ 协同调控</h3><p class="small sub">胰岛素 / 胰高血糖素一键切换，看氧化与生物合成如何反向调控：F2,6-BP、丙二酰-CoA、共价修饰、反馈抑制与 NADPH。</p><button class="btn btn-ghost mt12" data-go="reg">查看调控开关 →</button></div>
+      <div class="card"><h3>🔗 通路互联</h3><p class="small sub">乙酰-CoA、TCA 中间物、PPP、尿素循环、甘油与乳酸循环——看清四大代谢网络如何彼此供料、互相牵制。</p><button class="btn btn-ghost mt12" data-go="links">查看互联关系 →</button></div>
+    </div>
+  </section>
+
+  <!-- ============ 选角 ============ -->
+  <section class="view" id="view-select">
+    <span class="eyebrow">STEP 1 · CASTING</span>
+    <h2 class="h-title">选择你的执政官</h2>
+    <p class="h-sub">6 个角色对应 6 大代谢板块。可单人演示，也可 6 人各选一角、各自阅读剧本后集体讨论。随时可在顶部切换角色。</p>
+    <div class="char-grid mt24" id="charGrid"></div>
+    <div class="mt24" style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn btn-ghost" id="randomChar">🎲 随机分配角色</button>
+      <button class="btn btn-primary" data-go="script">进入我的剧本 →</button>
+    </div>
+  </section>
+
+  <!-- ============ 剧本 ============ -->
+  <section class="view" id="view-script">
+    <span class="eyebrow">STEP 2 · YOUR SCRIPT</span>
+    <h2 class="h-title">角色剧本与任务</h2>
+    <div class="script-layout mt20">
+      <div class="char-switch" id="charSwitch"></div>
+      <div id="scriptBody"></div>
+    </div>
+  </section>
+
+  <!-- ============ 通路图 ============ -->
+  <section class="view" id="view-map">
+    <span class="eyebrow">STEP 3 · METABOLIC MAP</span>
+    <h2 class="h-title">完整代谢网络（可点击）</h2>
+    <p class="h-sub">点击任意反应行展开：底物 → 产物、关键酶、辅酶/能量与拓展考点。颜色对应八大模块。</p>
+    <div class="map-layout mt20">
+      <div class="mod-tabs" id="modTabs"></div>
+      <div id="mapBody"></div>
+    </div>
+  </section>
+
+  <!-- ============ 协同调控 ============ -->
+  <section class="view" id="view-reg">
+    <span class="eyebrow">SCORING POINT 2 · REGULATION</span>
+    <h2 class="h-title">氧化分解 × 生物合成：协同调控</h2>
+    <p class="h-sub">代谢不是单向流水线，而是"分解产能"与"合成耗能"的动态平衡。切换激素状态，观察各通路方向如何被反向开关控制。</p>
+    <div class="switcher mt20" id="hormoneSwitch"></div>
+    <div class="card" id="hormoneDetail"></div>
+
+    <h3 class="mt24" style="font-size:19px">🔁 成对的"相反通路"与关键开关</h3>
+    <div class="tbl-wrap mt12">
+      <table>
+        <thead><tr><th>分解 / 氧化方向</th><th>合成方向</th><th>关键酶（不可逆步骤）</th><th>协同调控机制</th></tr></thead>
+        <tbody id="pairBody"></tbody>
+      </table>
+    </div>
+
+    <h3 class="mt24" style="font-size:19px">🧠 五种通用调控手段</h3>
+    <div class="grid g3 mt12" id="mechGrid"></div>
+  </section>
+
+  <!-- ============ 通路互联 ============ -->
+  <section class="view" id="view-links">
+    <span class="eyebrow">SCORING POINT 3 · INTERCONNECTIONS</span>
+    <h2 class="h-title">通路之间如何互相连接</h2>
+    <p class="h-sub">乙酰-CoA 与 TCA 是总枢纽；中间物既是分解终点，也是合成原料。下面是最常考的"跨通路桥梁"。</p>
+    <div class="grid g2 mt20" id="linkGrid"></div>
+
+    <h3 class="mt24" style="font-size:19px">🧱 TCA 中间物 → 生物合成前体</h3>
+    <div class="tbl-wrap mt12">
+      <table>
+        <thead><tr><th>TCA 中间物</th><th>可合成的产物 / 通路</th><th>意义</th></tr></thead>
+        <tbody id="precursorBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 线索 ============ -->
+  <section class="view" id="view-clues">
+    <span class="eyebrow">STEP 4 · CLUES</span>
+    <h2 class="h-title">公共线索墙</h2>
+    <p class="h-sub">三轮线索：现场症状与化验 → 激素机制 → 鉴别诊断。点击卡片翻面。</p>
+    <div id="clueBody"></div>
+  </section>
+
+  <!-- ============ 投票 ============ -->
+  <section class="view" id="view-vote">
+    <span class="eyebrow">STEP 5 · VOTE</span>
+    <h2 class="h-title">指认元凶</h2>
+    <p class="h-sub">你认为导致代谢崩溃的"总开关"是谁？选择后查看判定与逐条解析（演示时可直接"一键揭晓真相"）。</p>
+    <div class="mt20" id="voteBody"></div>
+    <div class="mt16" style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn btn-primary" id="submitVote">提交指认</button>
+      <button class="btn btn-amber" id="revealTruth">⚡ 直接揭晓真相</button>
+    </div>
+    <div class="verdict" id="verdict"></div>
+  </section>
+
+  <!-- ============ 复盘 ============ -->
+  <section class="view" id="view-ending">
+    <span class="eyebrow">STEP 6 · DEBRIEF</span>
+    <h2 class="h-title">真相复盘与考点对照</h2>
+    <div class="card mt16">
+      <h3>🎯 真相：胰岛素缺乏 / 胰高血糖素占优 → 糖尿病酮症酸中毒（DKA）</h3>
+      <p class="lead" id="truthText"></p>
+      <div class="timeline mt16" id="timelineBody"></div>
+    </div>
+
+    <h3 class="mt24" style="font-size:19px">👥 六角色 × 通路 × 关键酶 × 临床联系</h3>
+    <div class="tbl-wrap mt12">
+      <table>
+        <thead><tr><th>角色</th><th>对应通路</th><th>关键酶 / 辅酶</th><th>在本案中的真实变化</th></tr></thead>
+        <tbody id="roleTable"></tbody>
+      </table>
+    </div>
+
+    <h3 class="mt24" style="font-size:19px">🩺 鉴别诊断：为什么不是"某个酶坏了"</h3>
+    <div class="tbl-wrap mt12">
+      <table>
+        <thead><tr><th>疾病 / 缺陷</th><th>关键机制</th><th>与本案（高血糖+高酮+酸中毒）的区别</th></tr></thead>
+        <tbody id="diffBody"></tbody>
+      </table>
+    </div>
+
+    <h3 class="mt24" style="font-size:19px">🔤 中英术语速查</h3>
+    <div class="glossary mt12" id="glossaryBody"></div>
+
+    <div class="mt24" style="display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn btn-primary" data-go="select">↺ 换个角色再玩一次</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  代谢之城 · 乙酰-CoA 失踪案 ｜ 基于课程代谢通路图（Integrated Metabolic Network）整理 ｜ 仅供教学演示，临床决策请以教材与医师为准
+</footer>
+
+<div class="tour-bar" id="tourBar">
+  <div class="tt" id="tourStep">3分钟导览 1/8</div>
+  <div class="tc" id="tourText"></div>
+  <div class="tb">
+    <div class="tour-dots" id="tourDots"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost" id="tourPrev" style="padding:8px 14px;font-size:13px">上一步</button>
+      <button class="btn btn-primary" id="tourNext" style="padding:8px 16px;font-size:13px">下一步</button>
+      <button class="btn btn-ghost" id="tourExit" style="padding:8px 14px;font-size:13px">退出</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= 数据：八大模块 + TCA ================= */
+const MODULES=[
+{id:"gly",num:"1",title:"碳水化合物代谢",en:"Carbohydrate Metabolism",color:"#60a5fa",icon:"🍬",
+ summary:"葡萄糖经糖酵解生成丙酮酸，丙酮酸进入线粒体经 PDH 生成乙酰-CoA；能量投资与回报并存。",
+ groups:[
+  {name:"糖酵解 Glycolysis（胞质）",steps:[
+   {s:"Glucose",sc:"葡萄糖",p:"Glucose-6-P",pc:"葡萄糖-6-磷酸",e:"Hexokinase / glucokinase",ec:"己糖激酶 / 葡萄糖激酶",co:"ATP → ADP（消耗 1 ATP）",tip:"肝脏葡萄糖激酶受胰岛素诱导、对葡萄糖亲和力低，利于餐后储存；己糖激酶受 G6P 反馈抑制。"},
+   {s:"Glucose-6-P",sc:"葡萄糖-6-磷酸",p:"Fructose-6-P",pc:"果糖-6-磷酸",e:"Phosphoglucose isomerase",ec:"磷酸葡萄糖异构酶",co:"",tip:"可逆反应。"},
+   {s:"Fructose-6-P",sc:"果糖-6-磷酸",p:"Fructose-1,6-bisP",pc:"果糖-1,6-二磷酸",e:"PFK-1",ec:"磷酸果糖激酶-1（限速酶）",co:"ATP → ADP（消耗 1 ATP）",tip:"关键别构调节点：ATP、柠檬酸抑制；AMP、F2,6-BP 激活。胰岛素经 F2,6-BP 促进糖酵解。"},
+   {s:"Fructose-1,6-bisP",sc:"果糖-1,6-二磷酸",p:"DHAP ⇌ GAP",pc:"磷酸二羟丙酮 ⇌ 甘油醛-3-磷酸",e:"Aldolase; triose-P isomerase",ec:"醛缩酶；丙糖磷酸异构酶",co:"",tip:"1 个六碳糖裂解为 2 个三碳糖，故后续反应与产物均 ×2。"},
+   {s:"GAP",sc:"甘油醛-3-磷酸",p:"1,3-BPG",pc:"1,3-二磷酸甘油酸",e:"GAP dehydrogenase",ec:"甘油醛-3-磷酸脱氢酶",co:"NAD⁺ → NADH + H⁺",tip:"底物水平磷酸化的高能磷酸键在此形成。"},
+   {s:"1,3-BPG",sc:"1,3-二磷酸甘油酸",p:"3-PG → 2-PG → PEP",pc:"3-磷酸甘油酸 → 2-磷酸甘油酸 → 磷酸烯醇式丙酮酸",e:"PG kinase; phosphoglycerate mutase; enolase",ec:"磷酸甘油酸激酶；磷酸甘油酸变位酶；烯醇化酶",co:"ADP → ATP（底物水平磷酸化）",tip:"烯醇化酶受氟化物抑制（可用于体外抗凝/抑菌）。"},
+   {s:"PEP",sc:"磷酸烯醇式丙酮酸",p:"Pyruvate",pc:"丙酮酸",e:"Pyruvate kinase",ec:"丙酮酸激酶",co:"ADP → ATP（底物水平磷酸化）",tip:"受 F1,6-BP 激活（前馈）、ATP 抑制；胰高血糖素经 PKA 磷酸化抑制肝脏 PK。"},
+   {s:"Pyruvate",sc:"丙酮酸",p:"Acetyl-CoA",pc:"乙酰辅酶A",e:"Pyruvate dehydrogenase (PDH)",ec:"丙酮酸脱氢酶复合体",co:"NAD⁺ → NADH；释放 CO₂",tip:"需 TPP（B1）、硫辛酸、CoA（泛酸/B5）、FAD（B2）、NAD⁺（PP/B3）。受乙酰-CoA、NADH、ATP 抑制；胰岛素激活。PDH 缺陷可致乳酸酸中毒。"}
+  ]},
+  {name:"能量账 Energy balance",steps:[
+   {s:"Energy investment",sc:"能量投资",p:"2 ATP consumed",pc:"消耗 2 ATP",e:"",ec:"",co:"",tip:"己糖激酶与 PFK-1 各消耗 1 ATP。"},
+   {s:"Energy payoff",sc:"能量回报",p:"ATP + NADH formed",pc:"生成 ATP 与 NADH",e:"",ec:"",co:"净得 2 ATP（底物水平）+ 2 NADH",tip:"无氧时 NADH 经乳酸脱氢酶再生 NAD⁺，糖酵解得以继续；有氧时 NADH 进入呼吸链。"}
+  ]}
+ ]},
+
+{id:"ppp",num:"2",title:"糖原与磷酸戊糖途径",en:"Glycogen & Pentose Phosphate Pathway",color:"#a78bfa",icon:"🍚",
+ summary:"糖原负责葡萄糖的储存与释放；PPP 产生 NADPH 与核糖-5-磷酸，分别服务于合成代谢与核苷酸合成。",
+ groups:[
+  {name:"糖原代谢 Glycogen metabolism",steps:[
+   {s:"UDP-glucose",sc:"UDP-葡萄糖",p:"Glycogen",pc:"糖原",e:"Glycogen synthase; branching enzyme",ec:"糖原合酶；分支酶",co:"消耗 UTP",tip:"糖原合酶是合成限速酶，去磷酸化（胰岛素）时激活；分支酶增加分支、提高溶解度与降解速率。"},
+   {s:"Glycogen",sc:"糖原",p:"Glucose-1-P → Glucose-6-P",pc:"葡萄糖-1-磷酸 → 葡萄糖-6-磷酸",e:"Glycogen phosphorylase; debranching enzyme",ec:"糖原磷酸化酶；脱支酶",co:"磷酸解（不消耗 ATP）",tip:"磷酸化（胰高血糖素/肾上腺素）激活磷酸化酶；脱支酶处理 α-1,6 分支点。"}
+  ]},
+  {name:"磷酸戊糖途径 Pentose phosphate pathway",steps:[
+   {s:"Glucose-6-P",sc:"葡萄糖-6-磷酸",p:"6-phosphogluconolactone → 6-phosphogluconate",pc:"6-磷酸葡萄糖酸内酯 → 6-磷酸葡萄糖酸",e:"G6PD; 6-phosphogluconate dehydrogenase",ec:"葡萄糖-6-磷酸脱氢酶；6-磷酸葡萄糖酸脱氢酶",co:"产生 NADPH（两步各 1 分子）",tip:"G6PD 是限速酶，受 NADPH 反馈抑制。NADPH 用于脂肪酸/胆固醇合成与谷胱甘肽还原（抗氧化）。G6PD 缺乏者易发生氧化性溶血。"},
+   {s:"6-phosphogluconate",sc:"6-磷酸葡萄糖酸",p:"Ribulose-5-P + CO₂",pc:"核酮糖-5-磷酸 + CO₂",e:"6PGD",ec:"6-磷酸葡萄糖酸脱氢酶",co:"NADPH + CO₂",tip:"氧化相不可逆，是 NADPH 的主要来源之一。"},
+   {s:"Ribose-5-P",sc:"核糖-5-磷酸",p:"Fructose-6-P + GAP",pc:"果糖-6-磷酸 + 甘油醛-3-磷酸",e:"Transketolase; transaldolase",ec:"转酮醇酶（需 TPP）；转醛醇酶",co:"非氧化相，糖间互变",tip:"非氧化相把五碳糖重新转回糖酵解中间物；R5P 也可直接用于核苷酸合成。"}
+  ]}
+ ]},
+
+{id:"nuc",num:"3",title:"核苷酸代谢",en:"Nucleotide Metabolism",color:"#f472b6",icon:"🧬",
+ summary:"嘌呤与嘧啶从头合成以 PRPP 为共同活化前体，原料来自氨基酸、一碳单位与 CO₂；终产物反馈抑制。",
+ groups:[
+  {name:"嘌呤从头合成 Purine de novo synthesis",steps:[
+   {s:"Ribose-5-P",sc:"核糖-5-磷酸",p:"PRPP → 5-phosphoribosylamine",pc:"PRPP → 5-磷酸核糖胺",e:"PRPP amidotransferase",ec:"PRPP 酰胺转移酶（限速酶）",co:"ATP 供能",tip:"PRPP 由 R5P 经 PRPP 合成酶生成；嘌呤环在核糖上逐步搭建。"},
+   {s:"Inputs",sc:"原料",p:"Glutamine, glycine, aspartate, CO₂, N10-formyl-THF",pc:"谷氨酰胺、甘氨酸、天冬氨酸、CO₂、N10-甲酰四氢叶酸",e:"",ec:"",co:"",tip:"一碳单位（N10-甲酰 THF）提供 C2、C8；甘氨酸提供 C4/C5/N7。"},
+   {s:"IMP",sc:"次黄嘌呤核苷酸",p:"AMP",pc:"腺嘌呤核苷酸",e:"Adenylosuccinate synthetase",ec:"腺苷酸琥珀酸合成酶",co:"GTP；天冬氨酸",tip:"IMP 是嘌呤合成的分支点；AMP 反馈抑制自身合成。"},
+   {s:"IMP",sc:"IMP",p:"XMP → GMP",pc:"黄嘌呤核苷酸 → 鸟嘌呤核苷酸",e:"IMP dehydrogenase; GMP synthetase",ec:"IMP 脱氢酶；GMP 合成酶",co:"ATP；谷氨酰胺",tip:"GMP 反馈抑制 IMP 脱氢酶。嘌呤降解终产物为尿酸（痛风与尿酸结石相关）。"}
+  ]},
+  {name:"嘧啶从头合成 Pyrimidine synthesis",steps:[
+   {s:"Glutamine + HCO₃⁻ + ATP",sc:"谷氨酰胺 + 碳酸氢根 + ATP",p:"Carbamoyl phosphate + Asp",pc:"氨甲酰磷酸 + 天冬氨酸",e:"CPS-II（胞质）; aspartate transcarbamoylase",ec:"氨甲酰磷酸合成酶 II（胞质）；天冬氨酸氨甲酰转移酶",co:"消耗 ATP",tip:"注意与尿素循环的 CPS-I（线粒体、以 NH₄⁺ 为氮源）区分；嘧啶环先合成再与 PRPP 连接。"},
+   {s:"Carbamoyl aspartate",sc:"氨甲酰天冬氨酸",p:"Orotate → OMP → UMP",pc:"乳清酸 → 乳清苷酸 → 尿苷酸",e:"",ec:"",co:"",tip:"乳清酸尿症提示嘧啶合成障碍（常伴巨幼贫）。"},
+   {s:"UMP",sc:"尿苷酸",p:"UTP → CTP",pc:"三磷酸尿苷 → 三磷酸胞苷",e:"CTP synthetase",ec:"CTP 合成酶",co:"ATP；谷氨酰胺",tip:"CTP 反馈抑制天冬氨酸氨甲酰转移酶。"}
+  ]}
+ ]},
+
+{id:"lip",num:"4",title:"脂质代谢",en:"Lipid Metabolism",color:"#fbbf24",icon:"🔥",
+ summary:"脂肪酸在线粒体 β-氧化产生乙酰-CoA、NADH、FADH₂；胞质中以乙酰-CoA 为原料、NADPH 供氢合成棕榈酸。",
+ groups:[
+  {name:"脂肪酸 β-氧化 Fatty acid β-oxidation（线粒体）",steps:[
+   {s:"Fatty acid",sc:"脂肪酸",p:"Acyl-CoA → mitochondrial acyl-CoA",pc:"脂酰-CoA → 线粒体脂酰-CoA",e:"CPT-I / CPT-II（肉碱穿梭）",ec:"肉碱棕榈酰转移酶 I/II",co:"",tip:"CPT-I 是 β-氧化限速步骤，被丙二酰-CoA 抑制——合成旺盛时氧化被关闭。"},
+   {s:"Acyl-CoA",sc:"脂酰-CoA",p:"Acetyl-CoA + NADH + FADH₂",pc:"乙酰-CoA + NADH + FADH₂",e:"Acyl-CoA dehydrogenase 等四步酶",ec:"脂酰-CoA 脱氢酶等（脱氢、加水、再脱氢、硫解）",co:"每轮生成 1 乙酰-CoA、1 NADH、1 FADH₂",tip:"长链脂肪酸需肉碱进入线粒体；肉碱缺乏可致低酮性低血糖。"}
+  ]},
+  {name:"脂肪酸合成 Fatty acid synthesis（胞质）",steps:[
+   {s:"Citrate",sc:"柠檬酸",p:"Acetyl-CoA（胞质）",pc:"胞质乙酰-CoA",e:"ATP-citrate lyase",ec:"ATP-柠檬酸裂解酶",co:"ATP",tip:"乙酰-CoA 不能自由穿过线粒体膜，以柠檬酸形式运出。"},
+   {s:"Acetyl-CoA",sc:"乙酰-CoA",p:"Malonyl-CoA",pc:"丙二酰-CoA",e:"Acetyl-CoA carboxylase (ACC)",ec:"乙酰-CoA 羧化酶（限速酶）",co:"ATP；生物素",tip:"胰岛素激活（去磷酸化），胰高血糖素/肾上腺素抑制；柠檬酸别构激活，棕榈酰-CoA 抑制。"},
+   {s:"Malonyl-CoA + acetyl-CoA",sc:"丙二酰-CoA + 乙酰-CoA",p:"Palmitate (16:0)",pc:"棕榈酸（16 碳饱和脂肪酸）",e:"Fatty acid synthase (FAS) / ACP",ec:"脂肪酸合酶 / 酰基载体蛋白",co:"NADPH 供氢（约 14 NADPH）",tip:"FAS 为多功能酶；NADPH 主要来自 PPP 与苹果酸酶。"},
+   {s:"Palmitate",sc:"棕榈酸",p:"Longer / unsaturated fatty acids",pc:"更长或不饱和脂肪酸",e:"Elongase; desaturase",ec:"延长酶；去饱和酶",co:"",tip:"延长在内质网/线粒体；人体缺乏部分去饱和酶，亚油酸、α-亚麻酸为必需脂肪酸。"}
+  ]}
+ ]},
+
+{id:"stor",num:"5",title:"储存脂质与胆固醇",en:"Storage Lipids & Cholesterol",color:"#fb923c",icon:"🧈",
+ summary:"脂肪酸与甘油-3-磷酸合成 TAG/磷脂储存于脂肪组织；乙酰-CoA 经 HMG-CoA 还原酶合成胆固醇。",
+ groups:[
+  {name:"TAG / 磷脂合成（内质网）",steps:[
+   {s:"Fatty acyl-CoA + glycerol-3-P",sc:"脂酰-CoA + 甘油-3-磷酸",p:"Phosphatidic acid",pc:"磷脂酸",e:"Acyltransferases",ec:"酰基转移酶",co:"",tip:"甘油-3-磷酸可来自糖酵解（DHAP 还原）或甘油激酶。"},
+   {s:"Phosphatidic acid",sc:"磷脂酸",p:"DAG → TAG / phospholipids",pc:"二酰甘油 → 三酰甘油 / 磷脂",e:"Phosphatase; acyltransferase",ec:"磷酸酶；酰基转移酶",co:"",tip:"TAG 是主要储能形式；磷脂构成生物膜。胰岛素促进脂肪储存，胰高血糖素激活激素敏感性脂肪酶（HSL）促进脂解。"}
+  ]},
+  {name:"胆固醇合成 Cholesterol biosynthesis",steps:[
+   {s:"2 Acetyl-CoA",sc:"2 乙酰-CoA",p:"Acetoacetyl-CoA → HMG-CoA",pc:"乙酰乙酰-CoA → HMG-CoA",e:"HMG-CoA synthase",ec:"HMG-CoA 合酶",co:"",tip:"与酮体生成共用 HMG-CoA 中间物，但定位不同（胞质 vs 线粒体）。"},
+   {s:"HMG-CoA",sc:"HMG-CoA",p:"Mevalonate",pc:"甲羟戊酸",e:"HMG-CoA reductase",ec:"HMG-CoA 还原酶（限速酶）",co:"2 NADPH",tip:"胆固醇反馈抑制、胰岛素/甲状腺素激活；他汀类药物竞争性抑制该酶。"},
+   {s:"Mevalonate",sc:"甲羟戊酸",p:"Isoprenes → squalene → cholesterol",pc:"异戊二烯 → 鲨烯 → 胆固醇",e:"Squalene synthase 等",ec:"鲨烯合酶等",co:"NADPH、O₂",tip:"胆固醇是细胞膜成分，也是胆汁酸、类固醇激素、维生素 D 的前体。"}
+  ]}
+ ]},
+
+{id:"aa",num:"6",title:"氨基酸碳骨架",en:"Amino Acid Carbon Skeletons",color:"#34d399",icon:"🥩",
+ summary:"转氨/脱氨后，氨基酸碳骨架进入糖代谢或酮体生成；按其降解产物分为生糖、生酮或兼性氨基酸。",
+ groups:[
+  {name:"转氨后碳骨架去向（按 α-酮酸分类）",steps:[
+   {s:"Pyruvate",sc:"丙酮酸",p:"Ala, Cys, Gly, Ser",pc:"丙氨酸、半胱氨酸、甘氨酸、丝氨酸",e:"",ec:"",co:"",tip:"生糖氨基酸。"},
+   {s:"Acetyl-CoA",sc:"乙酰-CoA",p:"Leu, Lys",pc:"亮氨酸、赖氨酸",e:"",ec:"",co:"",tip:"纯生酮氨基酸（Leu、Lys）。"},
+   {s:"α-Ketoglutarate",sc:"α-酮戊二酸",p:"Glu, Gln, Arg, Pro, His",pc:"谷氨酸、谷氨酰胺、精氨酸、脯氨酸、组氨酸",e:"",ec:"",co:"",tip:"生糖；经 α-KG 进入 TCA。"},
+   {s:"Succinyl-CoA",sc:"琥珀酰-CoA",p:"Val, Ile, Met, Thr",pc:"缬氨酸、异亮氨酸、甲硫氨酸、苏氨酸",e:"",ec:"",co:"",tip:"生糖（Ile 兼生酮）。"},
+   {s:"Fumarate",sc:"延胡索酸",p:"Phe, Tyr",pc:"苯丙氨酸、酪氨酸",e:"",ec:"",co:"",tip:"兼性（生糖兼生酮）；苯丙氨酸羟化酶缺陷致苯丙酮尿症（PKU）。"},
+   {s:"Oxaloacetate",sc:"草酰乙酸",p:"Asp, Asn",pc:"天冬氨酸、天冬酰胺",e:"",ec:"",co:"",tip:"生糖；天冬氨酸也是尿素循环与嘌呤合成原料。"}
+  ]},
+  {name:"转氨辅酶",steps:[
+   {s:"Transamination",sc:"转氨基作用",p:"PLP (Vitamin B6)",pc:"磷酸吡哆醛（维生素 B6）",e:"Aminotransferases (ALT/AST)",ec:"转氨酶（谷丙/谷草转氨酶）",co:"",tip:"ALT 主要在肝、AST 在心/肝；血清酶升高提示组织损伤。"}
+  ]}
+ ]},
+
+{id:"ket",num:"7",title:"酮体与奇数链脂肪酸",en:"Ketone Bodies & Odd-chain FA",color:"#f87171",icon:"🫧",
+ summary:"肝线粒体在饥饿/糖尿病时生成酮体供肝外组织利用；奇数链脂肪酸经丙酰-CoA、甲基丙二酰-CoA 生成琥珀酰-CoA。",
+ groups:[
+  {name:"酮体生成 Ketogenesis（肝线粒体）",steps:[
+   {s:"2 Acetyl-CoA",sc:"2 乙酰-CoA",p:"Acetoacetyl-CoA → HMG-CoA",pc:"乙酰乙酰-CoA → HMG-CoA",e:"HMG-CoA synthase (mitochondrial)",ec:"HMG-CoA 合酶（线粒体）",co:"",tip:"饥饿、胰岛素缺乏时脂解增强、乙酰-CoA 增多，且草酰乙酸被糖异生消耗，TCA 受限，酮体生成增加。"},
+   {s:"HMG-CoA",sc:"HMG-CoA",p:"Acetoacetate ⇌ β-hydroxybutyrate; acetone",pc:"乙酰乙酸 ⇌ β-羟丁酸；丙酮",e:"HMG-CoA lyase; β-hydroxybutyrate dehydrogenase",ec:"HMG-CoA 裂解酶；β-羟丁酸脱氢酶",co:"NADH",tip:"酮体在肝生成、肝外（脑、心肌、骨骼肌）利用；丙酮经肺呼出产生烂苹果味。肝缺乏利用酮体的酶（琥珀酰-CoA 转硫酶）。"}
+  ]},
+  {name:"奇数链脂肪酸 Odd-chain fatty acids",steps:[
+   {s:"Propionyl-CoA",sc:"丙酰-CoA",p:"Methylmalonyl-CoA",pc:"甲基丙二酰-CoA",e:"Propionyl-CoA carboxylase",ec:"丙酰-CoA 羧化酶",co:"生物素（Biotin）；ATP",tip:"羧化需生物素。"},
+   {s:"Methylmalonyl-CoA",sc:"甲基丙二酰-CoA",p:"Succinyl-CoA",pc:"琥珀酰-CoA",e:"Methylmalonyl-CoA mutase",ec:"甲基丙二酰-CoA 变位酶",co:"维生素 B12（腺苷钴胺素）",tip:"B12 缺乏或变位酶缺陷致甲基丙二酸血症；产物琥珀酰-CoA 进入 TCA，故奇数链脂肪酸可生糖。"}
+  ]}
+ ]},
+
+{id:"urea",num:"8",title:"氨基酸分解与尿素循环",en:"Amino Acid Catabolism & Urea Cycle",color:"#2dd4bf",icon:"💧",
+ summary:"氨基酸经转氨、氧化脱氨产生 NH₄⁺；肝脏通过尿素循环将氨转化为尿素排出，延胡索酸回流 TCA。",
+ groups:[
+  {name:"转氨与氧化脱氨",steps:[
+   {s:"Amino acid + α-KG",sc:"氨基酸 + α-酮戊二酸",p:"α-keto acid + glutamate",pc:"α-酮酸 + 谷氨酸",e:"Aminotransferase (PLP)",ec:"转氨酶（PLP）",co:"",tip:"转氨只转移氨基，不直接产生游离氨。"},
+   {s:"Glutamate",sc:"谷氨酸",p:"α-KG + NH₄⁺",pc:"α-酮戊二酸 + 铵离子",e:"Glutamate dehydrogenase",ec:"谷氨酸脱氢酶（线粒体）",co:"NAD⁺/NADP⁺",tip:"氧化脱氨是体内游离氨的主要来源；高氨具有神经毒性。"}
+  ]},
+  {name:"尿素循环 Urea cycle（肝脏）",steps:[
+   {s:"NH₄⁺ + CO₂",sc:"铵离子 + CO₂",p:"Carbamoyl phosphate",pc:"氨甲酰磷酸",e:"CPS-I",ec:"氨甲酰磷酸合成酶 I（线粒体）",co:"2 ATP；N-乙酰谷氨酸激活",tip:"CPS-I 以 NH₄⁺ 为氮源，区别于嘧啶合成的 CPS-II。"},
+   {s:"Ornithine",sc:"鸟氨酸",p:"Citrulline → Argininosuccinate",pc:"瓜氨酸 → 精氨琥珀酸",e:"Ornithine transcarbamylase; argininosuccinate synthetase",ec:"鸟氨酸氨甲酰转移酶；精氨琥珀酸合成酶",co:"ATP；天冬氨酸",tip:"天冬氨酸提供第二个氮；OTC 缺乏是最常见的尿素循环障碍之一。"},
+   {s:"Argininosuccinate",sc:"精氨琥珀酸",p:"Arginine + fumarate",pc:"精氨酸 + 延胡索酸",e:"Argininosuccinate lyase",ec:"精氨琥珀酸裂解酶",co:"",tip:"延胡索酸进入 TCA，把尿素循环与三羧酸循环连接起来。"},
+   {s:"Arginine",sc:"精氨酸",p:"Urea + Ornithine",pc:"尿素 + 鸟氨酸",e:"Arginase",ec:"精氨酸酶",co:"",tip:"尿素经肾排出；鸟氨酸再生以继续循环。尿素循环障碍导致高氨血症、脑病。"}
+  ]}
+ ]}
+];
+
+const TCA={
+ title:"中央代谢枢纽 · 三羧酸循环",
+ en:"Central Metabolic Hub — Citric Acid Cycle (mitochondrial matrix)",
+ intro:"乙酰-CoA 是碳水、脂质与氨基酸代谢的共同交汇点；TCA 不仅氧化乙酰-CoA 产生能量，还提供多种生物合成前体。",
+ steps:[
+  {s:"Oxaloacetate + Acetyl-CoA",sc:"草酰乙酸 + 乙酰-CoA",p:"Citrate",pc:"柠檬酸",e:"Citrate synthase（图中未单独标注，经典限速/调节酶）",ec:"柠檬酸合酶",co:"",tip:"柠檬酸合酶受 ATP、NADH、琥珀酰-CoA 抑制。"},
+  {s:"Citrate",sc:"柠檬酸",p:"Isocitrate",pc:"异柠檬酸",e:"Aconitase",ec:"顺乌头酸酶",co:"",tip:"铁硫蛋白；氟柠檬酸可抑制该酶。"},
+  {s:"Isocitrate",sc:"异柠檬酸",p:"α-Ketoglutarate + CO₂",pc:"α-酮戊二酸 + CO₂",e:"Isocitrate dehydrogenase",ec:"异柠檬酸脱氢酶（限速酶）",co:"NAD⁺ → NADH；释放 CO₂",tip:"受 ADP、Ca²⁺ 激活，ATP、NADH 抑制。"},
+  {s:"α-Ketoglutarate",sc:"α-酮戊二酸",p:"Succinyl-CoA + CO₂",pc:"琥珀酰-CoA + CO₂",e:"α-KG dehydrogenase complex",ec:"α-酮戊二酸脱氢酶复合体",co:"NAD⁺ → NADH；释放 CO₂；需 TPP/硫辛酸/CoA/FAD/NAD⁺",tip:"与 PDH 类似的多酶复合体；受 ATP、NADH、琥珀酰-CoA 抑制。"},
+  {s:"Succinyl-CoA",sc:"琥珀酰-CoA",p:"Succinate",pc:"琥珀酸",e:"Succinyl-CoA synthetase",ec:"琥珀酰-CoA 合成酶",co:"GTP（或 ATP）",tip:"底物水平磷酸化，是 TCA 中唯一直接生成高能磷酸键的步骤。"},
+  {s:"Succinate",sc:"琥珀酸",p:"Fumarate",pc:"延胡索酸",e:"Succinate dehydrogenase",ec:"琥珀酸脱氢酶（复合体 II）",co:"FAD → FADH₂",tip:"唯一结合在线粒体内膜上的 TCA 酶，也是呼吸链复合体 II。"},
+  {s:"Fumarate",sc:"延胡索酸",p:"Malate",pc:"苹果酸",e:"Fumarase",ec:"延胡索酸酶",co:"加水",tip:"立体专一性加水。"},
+  {s:"Malate",sc:"苹果酸",p:"Oxaloacetate",pc:"草酰乙酸",e:"Malate dehydrogenase",ec:"苹果酸脱氢酶",co:"NAD⁺ → NADH",tip:"草酰乙酸可经苹果酸/丙酮酸穿梭再生；也可用于糖异生。"}
+ ],
+ yield:"每分子乙酰-CoA 经一轮 TCA：3 NADH + 1 FADH₂ + 1 GTP（经典计量，拓展）；TCA 中间物同时支持糖、脂、氨基酸与血红素等生物合成。"
+};
+
+const REG={
+ hormones:[
+  {id:"ins",name:"胰岛素 Insulin",en:"合成代谢激素（餐后）",color:"#4ade80",desc:"血糖升高时分泌，促进葡萄糖摄取、储存与合成，抑制糖异生、脂解与酮体生成。",
+   effects:[
+    {path:"糖酵解 / 糖原合成",dir:"up",text:"激活 PFK-1、丙酮酸激酶、糖原合酶；诱导葡萄糖激酶"},
+    {path:"糖异生",dir:"down",text:"抑制 PEPCK、葡萄糖-6-磷酸酶等"},
+    {path:"脂肪酸 / 胆固醇合成",dir:"up",text:"去磷酸化激活 ACC、HMG-CoA 还原酶；促进脂肪储存"},
+    {path:"脂肪动员（脂解）",dir:"down",text:"抑制激素敏感性脂肪酶 HSL，减少游离脂肪酸"},
+    {path:"酮体生成",dir:"down",text:"减少 FFA 与乙酰-CoA，抑制酮体生成"},
+    {path:"蛋白质合成 / 尿素",dir:"up",text:"促进蛋白合成、抑制肌肉蛋白分解与尿素生成"}
+   ]},
+  {id:"glu",name:"胰高血糖素 Glucagon",en:"分解代谢激素（饥饿/应激）",color:"#fb7185",desc:"低血糖或应激时分泌，经 cAMP-PKA 促进糖原分解、糖异生、脂解与酮体生成。",
+   effects:[
+    {path:"糖原分解 / 糖异生",dir:"up",text:"激活糖原磷酸化酶；诱导 PEPCK、F-1,6-BPase 等"},
+    {path:"糖酵解",dir:"down",text:"PKA 磷酸化抑制肝脏 PFK-2（降低 F2,6-BP）与丙酮酸激酶"},
+    {path:"脂肪动员 / β氧化",dir:"up",text:"激活 HSL，释放 FFA；丙二酰-CoA 下降，CPT-I 去抑制"},
+    {path:"酮体生成",dir:"up",text:"乙酰-CoA 增多、OAA 被糖异生消耗，酮体大量生成"},
+    {path:"脂肪酸 / 胆固醇合成",dir:"down",text:"磷酸化抑制 ACC、HMG-CoA 还原酶"},
+    {path:"肌肉蛋白分解 / 尿素",dir:"up",text:"氨基酸用于糖异生，氨经尿素循环排出"}
+   ]}
+ ],
+ pairs:[
+  {ox:"糖酵解（葡萄糖→丙酮酸）",oxe:"PFK-1、PK",syn:"糖异生（丙酮酸→葡萄糖）",syne:"丙酮酸羧化酶、PEPCK、F-1,6-BPase、G6Pase",sw:"F2,6-BP 双向调节；胰高血糖素/胰岛素；乙酰-CoA 激活丙酮酸羧化酶、抑制 PDH"},
+  {ox:"糖原分解",oxe:"糖原磷酸化酶（磷酸化激活）",syn:"糖原合成",syne:"糖原合酶（去磷酸化激活）",sw:"同一激素（胰高血糖素/肾上腺素 vs 胰岛素）经共价修饰反向控制，避免无效循环"},
+  {ox:"脂肪酸 β-氧化",oxe:"CPT-I（被丙二酰-CoA 抑制）",syn:"脂肪酸合成",syne:"ACC（生成丙二酰-CoA）、FAS",sw:"丙二酰-CoA 是「合成—氧化」互斥开关；胰岛素激活 ACC，胰高血糖素抑制 ACC"},
+  {ox:"胆固醇降解/排泄",oxe:"胆汁酸转化、LDL 受体清除",syn:"胆固醇从头合成",syne:"HMG-CoA 还原酶（限速）",sw:"胆固醇反馈抑制 HMGCR；胰岛素/甲状腺素激活，胰高血糖素抑制；他汀竞争性抑制"},
+  {ox:"嘌呤/嘧啶降解",oxe:"核苷酸酶、嘌呤降解为尿酸",syn:"嘌呤/嘧啶从头合成",syne:"PRPP 酰胺转移酶、CPS-II、ATCase",sw:"终产物反馈抑制（AMP/GMP、CTP/UTP）；PRPP 为共同前体，协调合成与补救"},
+  {ox:"分解代谢（产能）",oxe:"糖酵解、TCA、β氧化、氧化磷酸化",syn:"合成代谢（耗能）",syne:"糖异生、脂合成、胆固醇、糖原、蛋白、核苷酸",sw:"ATP/ADP/AMP 与 NADH/NAD⁺、NADPH/NADP⁺ 反映能量与还原力状态；AMP 激活分解、抑制合成"}
+ ],
+ mech:[
+  {t:"别构调节",d:"代谢物直接结合酶的调节位点：如 ATP/柠檬酸抑制 PFK-1，AMP 激活；柠檬酸激活 ACC。"},
+  {t:"共价修饰",d:"磷酸化/去磷酸化快速切换酶活性：糖原磷酸化酶、糖原合酶、PK、ACC、HMGCR 均受激素调控。"},
+  {t:"激素与信号",d:"胰岛素（合成）与胰高血糖素、肾上腺素、皮质醇（分解）经 cAMP-PKA 等通路协调全身代谢。"},
+  {t:"区室化",d:"糖酵解/脂肪酸合成在胞质，TCA/β氧化/酮体/尿素循环（CPS-I）在线粒体，TAG 与胆固醇合成在内质网，避免底物混淆。"},
+  {t:"反馈抑制",d:"终产物抑制限速酶：胆固醇抑制 HMGCR，CTP 抑制 ATCase，NADPH 抑制 G6PD。"},
+  {t:"底物循环（无效循环）",d:"相反方向的酶同时存在（如 F6P/F1,6BP、PEP/丙酮酸），通过双向调控避免 ATP 浪费并放大信号。"}
+ ]
+};
+
+const LINKS=[
+ {ic:"🔗",t:"糖 → 脂：丙酮酸 → 乙酰-CoA",d:"糖酵解产生的丙酮酸经 PDH 生成乙酰-CoA；当能量充足、ATP/柠檬酸高时，乙酰-CoA 经柠檬酸运出线粒体，用于脂肪酸与胆固醇合成。"},
+ {ic:"🔗",t:"脂 → 糖：甘油与奇数链脂肪酸",d:"脂肪水解产生的甘油可转变为 DHAP 进入糖酵解/糖异生；奇数链脂肪酸生成的丙酰-CoA→甲基丙二酰-CoA→琥珀酰-CoA，可经 TCA 糖异生。偶数链脂肪酸因乙酰-CoA 不能净生成葡萄糖，不能作为糖异生的净碳源。"},
+ {ic:"🔗",t:"氨基酸 ↔ 糖/脂",d:"生糖氨基酸的碳骨架进入丙酮酸、α-KG、琥珀酰-CoA、延胡索酸或草酰乙酸；生酮氨基酸（Leu、Lys）生成乙酰-CoA/乙酰乙酸。氨基酸脱氨后，氮经尿素循环排出。"},
+ {ic:"🔗",t:"PPP ↔ 核苷酸 / 脂合成",d:"PPP 生成的核糖-5-磷酸是嘌呤、嘧啶合成的骨架；产生的 NADPH 用于脂肪酸、胆固醇合成与谷胱甘肽抗氧化。"},
+ {ic:"🔗",t:"尿素循环 ↔ TCA",d:"尿素循环中精氨琥珀酸裂解产生的延胡索酸进入 TCA；天冬氨酸同时是尿素循环与嘌呤合成的原料。"},
+ {ic:"🔗",t:"葡萄糖-丙氨酸循环",d:"肌肉蛋白分解产生的丙酮酸接受氨基生成丙氨酸，经血液运至肝脏进行糖异生；氨以尿素形式排出，实现「肌肉—肝」的碳与氮转运。"},
+ {ic:"🔗",t:"Cori 循环（乳酸循环）",d:"肌肉无氧糖酵解产生乳酸，经血液到肝脏糖异生为葡萄糖，再回到肌肉；消耗 ATP 但避免乳酸堆积。"},
+ {ic:"🔗",t:"酮体：肝—肝外组织的燃料",d:"肝脏在饥饿/胰岛素缺乏时生成酮体，脑、心肌、骨骼肌可利用；酮体生成与脂肪酸 β氧化、糖异生、草酰乙酸消耗紧密相关。"}
+];
+const PRECURSORS=[
+ {m:"乙酰-CoA",p:"脂肪酸、胆固醇、酮体、乙酰胆碱；进入 TCA",why:"糖、脂、氨基酸共同的枢纽代谢物。"},
+ {m:"草酰乙酸 OAA",p:"天冬氨酸/天冬酰胺；糖异生；柠檬酸合成",why:"连接 TCA、糖异生与氨基酸代谢。"},
+ {m:"α-酮戊二酸",p:"谷氨酸、谷氨酰胺、精氨酸、脯氨酸、组氨酸",why:"转氨作用的氨基受体，也是氧化脱氨产物。"},
+ {m:"琥珀酰-CoA",p:"缬/异亮/甲硫/苏氨酸；血红素合成；奇数链脂肪酸",why:"连接氨基酸、奇数链脂肪酸与血红素。"},
+ {m:"延胡索酸",p:"苯丙氨酸/酪氨酸；尿素循环",why:"尿素循环的延胡索酸回流 TCA。"},
+ {m:"柠檬酸",p:"胞质乙酰-CoA（脂肪酸/胆固醇合成）",why:"乙酰-CoA 跨膜运输的载体。"},
+ {m:"核糖-5-磷酸",p:"嘌呤、嘧啶核苷酸",why:"PPP 非氧化相产物，核苷酸骨架来源。"}
+];
+/* ================= 剧本：6 角色 ================= */
+const CHARACTERS=[
+{id:"gly",code:"糖酵解执政官",name:"葡萄糖之门",en:"Glycolysis Warden",icon:"🍬",color:"#60a5fa",mod:"gly",
+ tagline:"掌管葡萄糖进入能量工厂的第一道闸门。",
+ identity:"你是糖酵解通路的执政官，负责把葡萄糖逐级拆解为丙酮酸，并在 PDH 处把它送入乙酰-CoA 中枢。你熟知己糖激酶、PFK-1、丙酮酸激酶与丙酮酸脱氢酶复合体的调控。",
+ secret:"案发当夜，你的 PDH 闸门处于被抑制状态：乙酰-CoA、NADH 升高，胰岛素信号不足，PDH 磷酸化失活。你确实“关闭了入口”，但这是被下游脂代谢与激素状态逼出来的结果，并非某个酶发生了突变。你一度想隐瞒 PDH 活性下降的事实，以免被指认为凶手。",
+ mission:"①解释 PDH 为何被抑制；②找出是谁在大量提供乙酰-CoA、并消耗草酰乙酸；③不要把“酶被抑制”误判成“酶先天缺陷”。",
+ clues:[
+  {t:"PDH 活性下降、丙酮酸与乳酸升高",d:"化验显示丙酮酸升高、乳酸轻度升高，PDH 处于磷酸化抑制态。",k:"self"},
+  {t:"胰岛素偏低、胰高血糖素偏高",d:"激素检测提示胰岛素不足、胰高血糖素占优；高乙酰-CoA/NADH 与磷酸化共同抑制 PDH。",k:"truth"},
+  {t:"PDH 先天缺陷的典型表现",d:"若为 PDH 基因突变，通常自幼出现乳酸酸中毒、神经发育异常，而非成年后急性高血糖伴酮症。",k:"exclude"}
+ ],
+ knowledge:[
+  {k:"PFK-1",v:"糖酵解限速酶；ATP、柠檬酸抑制，AMP、F2,6-BP 激活。"},
+  {k:"PDH",v:"需 TPP(B1)、硫辛酸、CoA(B5)、FAD(B2)、NAD⁺(B3)；受乙酰-CoA、NADH、ATP 抑制，胰岛素激活。"},
+  {k:"能量账",v:"1 葡萄糖 → 2 丙酮酸，净 2 ATP + 2 NADH；丙酮酸进入线粒体后再生成乙酰-CoA。"},
+  {k:"临床联系",v:"PDH 缺陷可致乳酸酸中毒；无氧时 NADH 经乳酸脱氢酶再生 NAD⁺。"}
+ ]},
+{id:"ppp",code:"NADPH 铸币师",name:"核糖与还原力管家",en:"PPP Keeper",icon:"🍚",color:"#a78bfa",mod:"ppp",
+ tagline:"生产 NADPH 与核糖-5-磷酸，支撑合成与抗氧化。",
+ identity:"你掌管糖原合成/分解与磷酸戊糖途径，为脂肪酸、胆固醇合成提供 NADPH，为核苷酸提供核糖-5-磷酸。",
+ secret:"胰岛素不足时糖原合成被抑制、糖原磷酸化酶被激活，你“疯狂释放葡萄糖”；同时脂肪酸合成减少，NADPH 消耗下降，PPP 氧化相并非本案主角。你被怀疑释放了过多葡萄糖，但这是胰高血糖素/肾上腺素驱动的糖原分解。",
+ mission:"①说明血糖升高的糖原来源；②讲清 NADPH 与 G6PD 的真实角色；③排除 G6PD 缺乏导致溶血的误导。",
+ clues:[
+  {t:"糖原分解增强、糖原合成减弱",d:"肝脏糖原输出增加，糖原合酶去磷酸化受抑、磷酸化酶被激活。",k:"self"},
+  {t:"胰高血糖素经 cAMP-PKA 调控",d:"胰高血糖素/肾上腺素通过 PKA 磷酸化激活糖原磷酸化酶、抑制糖原合酶。",k:"truth"},
+  {t:"G6PD 缺乏的表现",d:"G6PD 缺乏主要引起氧化性溶血、血红蛋白尿，NADPH 不足；本案以高血糖、酮症、酸中毒为主，无溶血证据。",k:"exclude"}
+ ],
+ knowledge:[
+  {k:"G6PD / 6PGD",v:"氧化相两步各产生 1 NADPH；G6PD 为限速酶，受 NADPH 反馈抑制。"},
+  {k:"核糖-5-磷酸",v:"PPP 非氧化相产物，是嘌呤/嘧啶合成的核糖骨架。"},
+  {k:"糖原调控",v:"糖原合酶（去磷酸化激活）与磷酸化酶（磷酸化激活）反向共价调节。"},
+  {k:"临床联系",v:"G6PD 缺乏者在氧化药物/蚕豆/感染后可发生急性溶血。"}
+ ]},
+{id:"lip",code:"脂焰执政官",name:"酮体之火",en:"Lipid & Ketone Warden",icon:"🔥",color:"#fbbf24",mod:"ket",
+ tagline:"负责脂肪酸 β氧化、合成与酮体生成——本案最显眼的“火焰”。",
+ identity:"你掌管脂肪动员、脂肪酸 β氧化、脂肪酸合成与酮体生成，是能量代谢中最“耀眼”的部门。",
+ secret:"你确实在大量产酮：胰岛素不足使激素敏感性脂肪酶（HSL）激活、脂肪分解，游离脂肪酸涌入肝脏；丙二酰-CoA 下降使 CPT-I 去抑制，β氧化增强，乙酰-CoA 堆积；草酰乙酸又被糖异生消耗，TCA 容量不足，酮体（乙酰乙酸、β-羟丁酸、丙酮）大量生成，导致酸中毒与烂苹果味。你是直接制造症状的执行者，却不是总开关。",
+ mission:"①说清酮体生成的原料与条件；②解释酮体是“结果”而非“病因”；③区分酮症与脂肪酸氧化障碍（后者为低酮性低血糖）。",
+ clues:[
+  {t:"血酮、尿酮升高，代谢性酸中毒",d:"β-羟丁酸为主，阴离子间隙增大；呼气有丙酮的烂苹果味。",k:"self"},
+  {t:"FFA↑→β氧化→乙酰-CoA↑",d:"丙二酰-CoA↓使 CPT-I 开放；OAA 被糖异生消耗，TCA 受限，酮体生成增加。",k:"truth"},
+  {t:"脂肪酸氧化障碍的鉴别",d:"肉碱缺乏/β氧化酶缺陷典型表现为低酮性低血糖、肝大、肌肉症状，与本案高血糖、高酮、酸中毒相反。",k:"exclude"}
+ ],
+ knowledge:[
+  {k:"β氧化",v:"脂酰-CoA 经脱氢、加水、再脱氢、硫解，每轮产生 1 乙酰-CoA、1 NADH、1 FADH₂。"},
+  {k:"合成开关",v:"ACC 生成丙二酰-CoA；丙二酰-CoA 抑制 CPT-I，使脂肪酸合成与氧化互斥。"},
+  {k:"酮体",v:"肝线粒体生成（乙酰乙酸、β-羟丁酸、丙酮），肝外组织利用；肝缺乏利用酮体的酶。"},
+  {k:"临床联系",v:"DKA 是胰岛素缺乏、胰高血糖素占优导致的高血糖、高酮与代谢性酸中毒。"}
+ ]},
+{id:"stor",code:"脂库建筑师",name:"TAG 与胆固醇工匠",en:"Storage Lipid Architect",icon:"🧈",color:"#fb923c",mod:"stor",
+ tagline:"把脂肪酸与甘油组装成 TAG、磷脂与胆固醇。",
+ identity:"你负责 TAG/磷脂合成（内质网）与胆固醇合成（HMG-CoA 还原酶），是细胞的“仓储与膜材部门”。",
+ secret:"胰岛素不足时 ACC、HMG-CoA 还原酶活性下降，脂肪酸与胆固醇合成“停工”，脂肪组织反而被动员。你看起来像建筑停工，但这是合成代谢被整体抑制的适应表现；HMG-CoA 还原酶缺陷或他汀不会造成急性高血糖酮症。",
+ mission:"①解释合成减少与脂解增强为何同时发生；②说明胆固醇合成限速酶与他汀机制；③排除“胆固醇合成障碍是元凶”。",
+ clues:[
+  {t:"脂肪酸与胆固醇合成下降",d:"ACC、HMGCR 磷酸化失活，NADPH 消耗减少；TAG 储存减少。",k:"self"},
+  {t:"胰岛素↓同时关闭合成、开放脂解",d:"胰岛素促进 ACC/HMGCR 去磷酸化并抑制 HSL；胰岛素不足时方向反转。",k:"truth"},
+  {t:"他汀 / HMGCR 缺陷",d:"他汀竞争性抑制 HMGCR 用于降胆固醇，不引起急性酮症酸中毒；HMGCR 先天缺陷罕见，以胆固醇/发育异常为主。",k:"exclude"}
+ ],
+ knowledge:[
+  {k:"TAG 合成",v:"脂酰-CoA + 甘油-3-磷酸→磷脂酸→DAG→TAG；甘油-3-磷酸可来自糖酵解 DHAP。"},
+  {k:"胆固醇合成",v:"2 乙酰-CoA→HMG-CoA→甲羟戊酸（HMGCR，限速，需 NADPH）→鲨烯→胆固醇。"},
+  {k:"反馈与药物",v:"胆固醇反馈抑制 HMGCR；他汀为竞争性抑制剂。"},
+  {k:"激素调控",v:"胰岛素激活 ACC/HMGCR，胰高血糖素抑制；HSL 受胰岛素抑制、受胰高血糖素/肾上腺素激活。"}
+ ]},
+{id:"aa",code:"氮循环裁决者",name:"氨基酸与尿素判官",en:"Amino Acid & Urea Arbiter",icon:"🥩",color:"#34d399",mod:"urea",
+ tagline:"处理氨基酸碳骨架与氨，把氮以尿素形式排出。",
+ identity:"你负责转氨、氧化脱氨、氨基酸碳骨架去向与肝脏尿素循环，是身体的“氮处理部门”。",
+ secret:"饥饿/胰岛素不足时肌肉蛋白分解增强，氨基酸（尤其丙氨酸）运往肝脏进行糖异生，氨生成增多、尿素循环活跃。你“拆解身体、大量产尿素”，但这是为糖异生供碳的伴随结果；尿素循环障碍恰恰相反——会出现高氨、低酮、低血糖。",
+ mission:"①解释肌肉蛋白分解与尿素升高；②说明葡萄糖-丙氨酸循环；③排除尿素循环障碍。",
+ clues:[
+  {t:"尿素氮升高、肌肉消耗、尿氮增加",d:"蛋白质分解与糖异生增强，尿素生成增多；脱水可使血尿素氮进一步升高。",k:"self"},
+  {t:"氨基酸→糖异生；丙氨酸循环",d:"肌肉中丙酮酸接受氨基生成丙氨酸，经血液到肝糖异生，氨经尿素循环排出。",k:"truth"},
+  {t:"尿素循环障碍（如 OTC 缺乏）",d:"以高氨血症、呕吐、脑病为主，常伴低酮/低血糖，而非高血糖酮症酸中毒。",k:"exclude"}
+ ],
+ knowledge:[
+  {k:"转氨",v:"氨基酸 + α-KG ⇌ α-酮酸 + 谷氨酸，需 PLP（维生素 B6）；ALT/AST 为常用指标。"},
+  {k:"氧化脱氨",v:"谷氨酸经谷氨酸脱氢酶生成 α-KG 与 NH₄⁺。"},
+  {k:"尿素循环",v:"CPS-I（线粒体，N-乙酰谷氨酸激活）→瓜氨酸→精氨琥珀酸→精氨酸→尿素；延胡索酸回流 TCA。"},
+  {k:"碳骨架分类",v:"生糖：Ala/Gly/Ser、Glu/Gln/Arg/Pro/His、Val/Ile/Met/Thr、Asp/Asn、Phe/Tyr；纯生酮：Leu、Lys。"}
+ ]},
+{id:"nuc",code:"遗传密码抄写员",name:"核苷酸合成师",en:"Nucleotide Scribe",icon:"🧬",color:"#f472b6",mod:"nuc",
+ tagline:"用 PRPP、氨基酸与一碳单位合成嘌呤嘧啶。",
+ identity:"你负责嘌呤/嘧啶从头合成与补救途径，为 DNA、RNA 与能量载体提供原料。",
+ secret:"急性代谢紊乱时 ATP 不足、PRPP 与一碳单位供应变化，核苷酸合成速率下降；但这是能量与前体不足的继发结果，并非崩溃起点。组织分解与脱水可使嘌呤降解增加、尿酸升高，但痛风不是本案主因。",
+ mission:"①说明核苷酸合成与能量、PPP 的关系；②解释尿酸升高的继发性质；③排除嘌呤/嘧啶先天缺陷。",
+ clues:[
+  {t:"ATP 下降、尿酸可升高、合成减慢",d:"能量与 PRPP 不足使合成受抑；组织分解、脱水使尿酸生成/排泄改变。",k:"self"},
+  {t:"PRPP 与一碳单位是共同基础",d:"R5P→PRPP；嘌呤合成需谷氨酰胺、甘氨酸、天冬氨酸、CO₂、N10-甲酰 THF；嘧啶需谷氨酰胺、HCO₃⁻、Asp。",k:"truth"},
+  {t:"嘌呤/嘧啶代谢病",d:"Lesch-Nyhan 综合征（HGPRT 缺乏）表现为高尿酸、自伤行为；乳清酸尿症表现为乳清酸尿与巨幼贫，均非急性高血糖酮症。",k:"exclude"}
+ ],
+ knowledge:[
+  {k:"PRPP",v:"由 R5P 生成，是嘌呤与嘧啶合成的共同活化核糖供体。"},
+  {k:"嘌呤原料",v:"谷氨酰胺、甘氨酸、天冬氨酸、CO₂、N10-甲酰 THF；IMP 分支为 AMP/GMP。"},
+  {k:"嘧啶原料",v:"谷氨酰胺 + HCO₃⁻ + ATP 经 CPS-II 生成氨甲酰磷酸，再与 Asp 合成乳清酸。"},
+  {k:"反馈调节",v:"AMP/GMP、CTP/UTP 等终产物反馈抑制相应限速酶；嘌呤降解终产物为尿酸。"}
+ ]}
+];
+
+/* ================= 公共线索 ================= */
+const CLUE_ROUNDS=[
+ {title:"第一轮 · 现场与化验",en:"Scene & Labs",cards:[
+  {q:"血糖与尿糖",a:"血糖显著升高，尿糖阳性（肾糖阈以上）。"},
+  {q:"酮体",a:"血酮、尿酮升高，以 β-羟丁酸为主。"},
+  {q:"酸碱平衡",a:"代谢性酸中毒：pH 下降、HCO₃⁻ 下降、阴离子间隙增大。"},
+  {q:"呼吸与气味",a:"深大呼吸（Kussmaul 呼吸），呼气有丙酮的烂苹果味。"},
+  {q:"脱水与电解质",a:"多尿、口干、脱水；总体钾缺乏，但血钾可正常或偏高。"},
+  {q:"意识",a:"严重时嗜睡、意识模糊甚至昏迷。"}
+ ]},
+ {title:"第二轮 · 激素与机制",en:"Hormonal Mechanism",cards:[
+  {q:"总开关",a:"胰岛素缺乏、胰高血糖素（及儿茶酚胺、皮质醇）占优。"},
+  {q:"高血糖来源",a:"糖原分解与糖异生增强，外周葡萄糖摄取利用减少。"},
+  {q:"脂肪动员",a:"HSL 激活，脂肪分解为游离脂肪酸（FFA）与甘油。"},
+  {q:"酮体生成",a:"FFA→β氧化→乙酰-CoA 增多；丙二酰-CoA 下降使 CPT-I 开放；OAA 被糖异生消耗，TCA 受限，酮体堆积。"},
+  {q:"蛋白质与氮",a:"肌肉蛋白分解、氨基酸糖异生，尿素生成增加。"},
+  {q:"合成代谢关闭",a:"糖原、脂肪酸、胆固醇、蛋白质合成均受抑制，NADPH 消耗下降。"}
+ ]},
+ {title:"第三轮 · 鉴别与排除",en:"Differential",cards:[
+  {q:"G6PD 缺乏",a:"以氧化性溶血、血红蛋白尿为主，无高血糖酮症酸中毒。"},
+  {q:"尿素循环障碍",a:"高氨血症、脑病、呕吐，常伴低酮/低血糖，与本案相反。"},
+  {q:"脂肪酸氧化障碍",a:"肉碱缺乏或 β氧化酶缺陷导致低酮性低血糖、肝大、肌病。"},
+  {q:"糖原贮积症",a:"低血糖、肝大、乳酸升高、高脂血症，多在儿童期起病。"},
+  {q:"苯丙酮尿症 PKU",a:"苯丙氨酸堆积、智力发育障碍，与急性酮症无关。"},
+  {q:"他汀 / HMGCR 缺陷",a:"他汀抑制胆固醇合成，不引起急性高血糖与酮症酸中毒。"}
+ ]}
+];
+
+/* ================= 投票 ================= */
+const VOTE=[
+ {id:"gly",label:"糖酵解 / PDH 被下毒",desc:"认为葡萄糖无法进入乙酰-CoA 中枢是崩溃起点。",correct:false,
+  explain:"PDH 确实在高乙酰-CoA、高 NADH 与胰岛素不足时被抑制，但这是脂解供能与激素失衡的下游结果；PDH 先天缺陷多表现为自幼乳酸酸中毒，与高血糖伴酮症不符。"},
+ {id:"ppp",label:"PPP / G6PD 故障",desc:"认为 NADPH 枯竭或糖原释放异常是元凶。",correct:false,
+  explain:"G6PD 缺乏主要导致氧化性溶血；糖原分解增强是胰高血糖素信号的结果，并非酶缺陷。"},
+ {id:"lip",label:"脂代谢 / 酮体失控",desc:"认为脂肪酸氧化与酮体生成是根本病因。",correct:false,
+  explain:"酮体是直接造成酸中毒的病理环节，但它由胰岛素缺乏“放行”：HSL 激活、CPT-I 去抑制、OAA 被消耗。酮体是结果与放大器，不是最初的总开关。"},
+ {id:"stor",label:"胆固醇 / TAG 合成酶缺陷",desc:"认为 HMGCR 或脂合成酶故障导致崩溃。",correct:false,
+  explain:"胰岛素不足时 ACC、HMGCR 活性下降是合成代谢整体关闭的适应表现；他汀或 HMGCR 缺陷不会引起急性高血糖酮症。"},
+ {id:"aa",label:"尿素循环 / 蛋白分解异常",desc:"认为氨基酸分解或尿素循环故障是主因。",correct:false,
+  explain:"蛋白分解与尿素升高服务于糖异生；尿素循环障碍反而表现为高氨、低酮、低血糖，与本案相反。"},
+ {id:"nuc",label:"核苷酸合成受阻",desc:"认为 PRPP 或嘌呤/嘧啶代谢异常导致能量崩溃。",correct:false,
+  explain:"ATP 与 PRPP 不足使核苷酸合成继发下降；嘌呤降解增加、尿酸升高是脱水与组织分解的伴随现象。"},
+ {id:"truth",label:"胰岛素缺乏 / 胰高血糖素占优（DKA）",desc:"激素总开关失衡，引发高血糖、脂解、酮体与酸中毒的连锁反应。",correct:true,
+  explain:"正确。胰岛素绝对或相对不足、反调节激素升高，使糖原分解/糖异生、脂解、酮体生成与蛋白分解同时增强，最终形成糖尿病酮症酸中毒（DKA）。"}
+];
+
+/* ================= 结局 ================= */
+const TRUTH=[
+ "本案的“凶手”不是某一个酶的突变，而是激素调节的总开关被拨到了分解代谢模式：胰岛素绝对或相对不足，胰高血糖素、儿茶酚胺、皮质醇等反调节激素升高。",
+ "肝脏糖原分解与糖异生增强、外周葡萄糖利用减少，导致高血糖与渗透性利尿、脱水；脂肪组织 HSL 激活，游离脂肪酸大量进入肝脏，经 β氧化生成乙酰-CoA。由于丙二酰-CoA 下降、CPT-I 开放，且草酰乙酸被糖异生消耗，TCA 容量受限，乙酰-CoA 转向酮体生成，引起酮症与阴离子间隙增大的代谢性酸中毒。",
+ "肌肉蛋白分解提供氨基酸（经丙氨酸循环）用于糖异生，尿素生成增加；钾随利尿丢失但血钾可因酸中毒与胰岛素不足而正常或偏高。严重时出现 Kussmaul 呼吸、烂苹果味、意识障碍。",
+ "治疗方向也反证了机制：补液、小剂量胰岛素、补钾与纠正诱因，可抑制脂解与酮体生成、恢复糖利用。"
+];
+const TIMELINE=[
+ {t:"胰岛素↓ / 胰高血糖素↑",d:"激素失衡启动全身分解代谢。"},
+ {t:"糖原分解 + 糖异生↑",d:"血糖升高、尿糖、渗透性利尿与脱水。"},
+ {t:"HSL 激活 → 脂解↑",d:"游离脂肪酸与甘油进入肝脏。"},
+ {t:"β氧化↑、丙二酰-CoA↓",d:"乙酰-CoA 大量生成，CPT-I 去抑制。"},
+ {t:"OAA 被糖异生消耗",d:"TCA 中间物不足，乙酰-CoA 转向酮体。"},
+ {t:"酮体堆积",d:"代谢性酸中毒、Kussmaul 呼吸、丙酮味。"},
+ {t:"蛋白分解 + 尿素↑",d:"氨基酸供糖异生，氮经尿素排出。"}
+];
+const ROLE_TABLE=[
+ {r:"糖酵解执政官",p:"糖酵解 / PDH",e:"PFK-1、丙酮酸激酶、PDH（TPP/B1、硫辛酸、CoA、FAD、NAD⁺）",c:"PDH 被高乙酰-CoA/NADH 与磷酸化抑制；糖酵解在肝中受抑。"},
+ {r:"NADPH 铸币师",p:"糖原 / PPP",e:"糖原磷酸化酶、糖原合酶、G6PD、6PGD",c:"糖原分解增强、合成减弱；NADPH 因脂合成减少而消耗下降。"},
+ {r:"脂焰执政官",p:"脂肪酸氧化 / 酮体",e:"HSL、CPT-I、β氧化酶、HMG-CoA 合酶/裂解酶",c:"脂解、β氧化与酮体生成显著增强，是酸中毒的直接来源。"},
+ {r:"脂库建筑师",p:"TAG / 胆固醇",e:"ACC、FAS、HMG-CoA 还原酶",c:"合成代谢整体下调，TAG 与胆固醇合成减少。"},
+ {r:"氮循环裁决者",p:"氨基酸 / 尿素",e:"转氨酶(PLP)、谷氨酸脱氢酶、CPS-I、精氨酸酶",c:"肌肉蛋白分解、糖异生与尿素循环增强。"},
+ {r:"核苷酸合成师",p:"嘌呤 / 嘧啶",e:"PRPP 酰胺转移酶、CPS-II、ATCase",c:"ATP/PRPP 不足使合成继发下降，尿酸可升高。"}
+];
+const DIFF=[
+ {d:"G6PD 缺乏症",m:"G6PD 缺陷→NADPH 不足→红细胞抗氧化能力下降",x:"溶血、血红蛋白尿、黄疸；无高血糖酮症酸中毒。"},
+ {d:"尿素循环障碍（如 OTC 缺乏）",m:"氨不能经尿素循环排出",x:"高氨血症、呕吐、脑病；常伴低酮/低血糖，而非高血糖酮症。"},
+ {d:"脂肪酸氧化障碍 / 肉碱缺乏",m:"脂肪酸不能有效氧化供能",x:"低酮性低血糖、肝大、肌病；与 DKA 的高酮、高血糖相反。"},
+ {d:"糖原贮积症",m:"糖原代谢酶缺陷（如 G6Pase）",x:"儿童期低血糖、肝大、乳酸酸中毒、高脂血症。"},
+ {d:"苯丙酮尿症 PKU",m:"苯丙氨酸羟化酶缺陷",x:"苯丙氨酸堆积、智力发育障碍；与急性代谢性酸中毒无关。"},
+ {d:"他汀类药物 / HMGCR 缺陷",m:"抑制或缺陷于胆固醇合成限速酶",x:"主要影响胆固醇水平，不引起急性高血糖与酮症。"}
+];
+const GLOSSARY=[
+ {en:"Acetyl-CoA",cn:"乙酰辅酶A",d:"糖、脂、氨基酸代谢的共同枢纽。"},
+ {en:"TCA cycle",cn:"三羧酸循环",d:"线粒体中氧化乙酰-CoA、产生 NADH/FADH₂/GTP。"},
+ {en:"PDH",cn:"丙酮酸脱氢酶复合体",d:"丙酮酸→乙酰-CoA，需 B1/B2/B5 等辅酶。"},
+ {en:"PFK-1",cn:"磷酸果糖激酶-1",d:"糖酵解限速酶，受 ATP/柠檬酸抑制、AMP/F2,6-BP 激活。"},
+ {en:"NADPH",cn:"还原型辅酶Ⅱ",d:"PPP 产生，供合成代谢与抗氧化。"},
+ {en:"ACC",cn:"乙酰-CoA 羧化酶",d:"乙酰-CoA→丙二酰-CoA，脂肪酸合成限速酶。"},
+ {en:"CPT-I",cn:"肉碱棕榈酰转移酶 I",d:"脂肪酸进入线粒体的关键，被丙二酰-CoA 抑制。"},
+ {en:"HMG-CoA reductase",cn:"HMG-CoA 还原酶",d:"胆固醇合成限速酶，他汀靶点。"},
+ {en:"CPS-I / CPS-II",cn:"氨甲酰磷酸合成酶 I/II",d:"I 在线粒体、参与尿素循环；II 在胞质、参与嘧啶合成。"},
+ {en:"PLP (Vitamin B6)",cn:"磷酸吡哆醛",d:"转氨酶的辅酶。"},
+ {en:"DKA",cn:"糖尿病酮症酸中毒",d:"胰岛素缺乏、酮体堆积导致的高血糖与代谢性酸中毒。"},
+ {en:"FFA / OAA / PRPP",cn:"游离脂肪酸 / 草酰乙酸 / 磷酸核糖焦磷酸",d:"分别为脂解产物、TCA 中间物、核苷酸合成前体。"}
+];
+
+/* ================= 状态与工具 ================= */
+const state={charId:"gly",mod:"tca",hormone:"ins",vote:null,tour:null};
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const modById=id=>MODULES.find(m=>m.id===id);
+const charById=id=>CHARACTERS.find(c=>c.id===id);
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200);}
+function go(v){if(location.hash==="#/"+v){route();}else{location.hash="#/"+v;}}
+
+const NAV=[
+ ["home","首页"],["select","选角"],["script","剧本"],["map","通路图"],["reg","协同调控"],
+ ["links","通路互联"],["clues","线索"],["vote","投票"],["ending","复盘"]
+];
+function renderNav(){
+ $("#navLinks").innerHTML=NAV.map(([id,label])=>
+  `<button data-go="${id}" id="nav-${id}"><span>${label}</span></button>`).join("");
+}
+function setNavOn(v){$$("#navLinks button").forEach(b=>b.classList.toggle("on",b.dataset.go===v));}
+
+/* ================= 选角 ================= */
+function renderSelect(){
+ $("#charGrid").innerHTML=CHARACTERS.map(c=>`
+  <button class="char-card ${state.charId===c.id?"sel":""}" style="--cc:${c.color}" data-char="${c.id}">
+    <span class="avatar">${c.icon}</span>
+    <h3><span>${c.code}</span></h3>
+    <div class="en"><span>${c.name} · ${c.en}</span></div>
+    <p class="tagline"><span>${c.tagline}</span></p>
+    <div class="foot">
+      <span class="tag" style="color:${c.color};border-color:${c.color}55;background:${c.color}18">${modById(c.mod).title}</span>
+      <span class="go">查看剧本 →</span>
+    </div>
+  </button>`).join("");
+}
+
+/* ================= 剧本 ================= */
+function renderScript(){
+ const c=charById(state.charId);
+ $("#charSwitch").innerHTML=CHARACTERS.map(x=>`
+  <button class="cs-btn ${x.id===c.id?"on":""}" style="--cc:${x.color}" data-char="${x.id}">
+    <span class="dot"></span><span>${x.code}</span>
+  </button>`).join("");
+ const kindMap={self:["k-self","自我秘密"],truth:["k-truth","指向真相"],exclude:["k-exclude","排除误导"]};
+ $("#scriptBody").innerHTML=`
+  <div class="script-head">
+    <span class="avatar" style="--cc:${c.color}">${c.icon}</span>
+    <div style="flex:1;min-width:220px">
+      <h2><span>${c.code} · ${c.name}</span></h2>
+      <div class="en small muted"><span>${c.en} ｜ 对应模块：${modById(c.mod).title}</span></div>
+      <p class="sub mt8"><span>${c.tagline}</span></p>
+    </div>
+    <button class="btn btn-primary" data-go="map">🧬 查通路图</button>
+  </div>
+
+  <div class="card sec-block">
+    <div class="sec-title"><span class="ic">🪪</span><span>公开身份</span></div>
+    <p class="sub" style="font-size:14.3px"><span>${c.identity}</span></p>
+  </div>
+
+  <div class="card sec-block">
+    <div class="sec-title"><span class="ic">🎯</span><span>个人任务</span></div>
+    <p class="sub" style="font-size:14.3px"><span>${c.mission}</span></p>
+  </div>
+
+  <div class="sec-block">
+    <div class="sec-title"><span class="ic">🔒</span><span>隐藏秘密（点击翻开，仅本人可见）</span></div>
+    <div class="flip" id="secretFlip">
+      <button type="button"><span>🔓 翻开我的秘密</span><span class="arr">▾</span></button>
+      <div class="body"><div class="inner"><span>${c.secret}</span></div></div>
+    </div>
+  </div>
+
+  <div class="sec-block">
+    <div class="sec-title"><span class="ic">🗂️</span><span>我的个人线索（${c.clues.length}）</span>
+      <button class="btn btn-ghost" id="expandAllClues" data-action="expandClues" style="margin-left:auto;padding:6px 12px;font-size:12.5px">全部展开</button>
+    </div>
+    ${c.clues.map((cl,i)=>{const[k,lab]=kindMap[cl.k];return `
+    <div class="flip clue-flip">
+      <button type="button"><span><span class="clue-kind ${k}">${lab}</span> &nbsp;${cl.t}</span><span class="arr">▾</span></button>
+      <div class="body"><div class="inner"><span>${cl.d}</span></div></div>
+    </div>`;}).join("")}
+  </div>
+
+  <div class="card sec-block">
+    <div class="sec-title"><span class="ic">📚</span><span>本角色核心考点（中英）</span></div>
+    ${c.knowledge.map(k=>`
+      <div class="know-row"><span class="k">${k.k}</span><span>${k.v}</span></div>`).join("")}
+  </div>
+
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <button class="btn btn-ghost" data-go="clues">查看公共线索</button>
+    <button class="btn btn-primary" data-go="vote">去投票指认 →</button>
+  </div>`;
+}
+
+/* ================= 通路图 ================= */
+function stepHTML(s,color){
+ return `<div class="step" style="--mc:${color}">
+   <button class="step-btn" type="button">
+     <div class="rx"><span>${s.s}</span><span class="arrow">→</span><span>${s.p}</span></div>
+     <div class="en"><span>${s.sc} → ${s.pc}</span></div>
+     <div class="meta">
+       ${s.e?`<span class="chip enz">酶：${s.e}${s.ec?"（"+s.ec+"）":""}</span>`:""}
+       ${s.co?`<span class="chip co">${s.co}</span>`:""}
+     </div>
+   </button>
+   <div class="step-detail"><div class="inner"><span>${s.tip||""}</span></div></div>
+ </div>`;
+}
+function renderMap(){
+ const tabs=[{id:"tca",title:"中枢 TCA",color:"#ffc857",icon:"🧭"},
+   ...MODULES.map(m=>({id:m.id,title:m.title,color:m.color,icon:m.icon}))];
+ $("#modTabs").innerHTML=tabs.map(t=>`
+   <button class="mod-tab ${state.mod===t.id?"on":""}" style="--mc:${t.color}" data-mod="${t.id}">
+     <span class="n" style="--mc:${t.color}">${t.icon}</span><span>${t.title}</span>
+   </button>`).join("");
+
+ if(state.mod==="tca"){
+   $("#mapBody").innerHTML=`
+    <div class="tca-hub">
+      <h3>🧭 ${TCA.title}</h3>
+      <p class="small sub mt8"><span>${TCA.intro}</span></p>
+    </div>
+    <div class="chain" style="--mc:#ffc857">
+      ${TCA.steps.map(s=>stepHTML(s,"#ffc857")).join("")}
+    </div>
+    <div class="card mt16" style="border-color:rgba(255,200,87,.3)">
+      <h3 style="color:#ffe3a3">⚡ 能量产出与意义</h3>
+      <p class="sub" style="font-size:14px"><span>${TCA.yield}</span></p>
+    </div>`;
+   return;
+ }
+ const m=modById(state.mod);
+ $("#mapBody").innerHTML=`
+  <div class="card" style="border-color:${m.color}55">
+    <h3 style="color:${m.color}">${m.icon} ${m.num}. ${m.title} <span class="en small muted">${m.en}</span></h3>
+    <p class="sub" style="font-size:14px"><span>${m.summary}</span></p>
+  </div>
+  ${m.groups.map(g=>`
+    <div class="group-title" style="--mc:${m.color}">${g.name}</div>
+    <div class="chain" style="--mc:${m.color}">${g.steps.map(s=>stepHTML(s,m.color)).join("")}</div>
+  `).join("")}`;
+}
+
+/* ================= 协同调控 ================= */
+function renderReg(){
+ $("#hormoneSwitch").innerHTML=REG.hormones.map(h=>`
+  <div class="hormone ${state.hormone===h.id?"on":""}" style="--hc:${h.color}" data-hormone="${h.id}">
+    <h3 style="color:${h.color}"><span>${h.name}</span></h3>
+    <div class="small muted"><span>${h.en}</span></div>
+    <p class="hdesc mt8"><span>${h.desc}</span></p>
+  </div>`).join("");
+ const h=REG.hormones.find(x=>x.id===state.hormone);
+ $("#hormoneDetail").innerHTML=`
+  <h3 style="color:${h.color}">${h.name} 状态下的通路方向</h3>
+  ${h.effects.map(e=>`
+   <div class="eff">
+     <span class="dir ${e.dir}">${e.dir==="up"?"↑ 增强":e.dir==="down"?"↓ 抑制":"— 维持"}</span>
+     <div><b><span>${e.path}</span></b><div class="small sub"><span>${e.text}</span></div></div>
+   </div>`).join("")}`;
+ $("#pairBody").innerHTML=REG.pairs.map(p=>`
+  <tr>
+    <td><b><span>${p.ox}</span></b><div class="en"><span>${p.oxe}</span></div></td>
+    <td><b><span>${p.syn}</span></b><div class="en"><span>${p.syne}</span></div></td>
+    <td><span>${p.sw}</span></td>
+  </tr>`).join("");
+ $("#mechGrid").innerHTML=REG.mech.map(m=>`
+  <div class="card"><h3 style="font-size:16px">${m.t}</h3><p class="small sub"><span>${m.d}</span></p></div>`).join("");
+}
+
+/* ================= 互联 ================= */
+function renderLinks(){
+ $("#linkGrid").innerHTML=LINKS.map(l=>`
+  <div class="link-node"><span class="ic">${l.ic}</span>
+   <div><h4><span>${l.t}</span></h4><p><span>${l.d}</span></p></div></div>`).join("");
+ $("#precursorBody").innerHTML=PRECURSORS.map(p=>`
+  <tr><td><b><span>${p.m}</span></b></td><td><span>${p.p}</span></td><td class="sub"><span>${p.why}</span></td></tr>`).join("");
+}
+
+/* ================= 线索 ================= */
+function renderClues(){
+ $("#clueBody").innerHTML=CLUE_ROUNDS.map((r,i)=>`
+  <div class="round-head"><span class="round-badge">${i+1}</span>
+   <div><h3><span>${r.title}</span></h3><div class="small muted"><span>${r.en}</span></div></div></div>
+  <div class="clue-grid">
+   ${r.cards.map(c=>`
+    <div class="clue-card" data-clue>
+      <div class="q"><span>${c.q}</span></div>
+      <div class="a"><span>${c.a}</span></div>
+      <span class="flip-hint">点击翻面 ▾</span>
+    </div>`).join("")}
+  </div>`).join("");
+}
+
+/* ================= 投票 ================= */
+function renderVote(){
+ $("#voteBody").innerHTML=VOTE.map(o=>`
+  <button class="vote-opt ${state.vote===o.id?"sel":""}" data-vote="${o.id}" type="button">
+    <span class="radio"></span>
+    <span><h4><span>${o.label}</span></h4><p><span>${o.desc}</span></p></span>
+  </button>`).join("");
+ const v=$("#verdict");
+ if(state.vote){showVerdict(state.vote);}else{v.className="verdict";v.innerHTML="";}
+}
+function showVerdict(id){
+ const o=VOTE.find(x=>x.id===id);
+ const v=$("#verdict");
+ v.className="verdict show "+(o.correct?"good":"bad");
+ v.innerHTML=`
+  <h3 style="color:${o.correct?"#86efac":"#fda4af"}">${o.correct?"✅ 推理正确：真凶是激素总开关失衡":"❌ 这个选项不是最终答案"}</h3>
+  <p class="sub mt8"><span>${o.explain}</span></p>
+  <hr class="sep">
+  <h4 style="margin-bottom:10px"><span>完整解析（每个选项为何是/不是）</span></h4>
+  ${VOTE.map(x=>`<div style="padding:9px 0;border-bottom:1px dashed var(--line)">
+    <b style="color:${x.correct?"#86efac":"#d6c8ff"}"><span>${x.correct?"✔ ":"· "}${x.label}</span></b>
+    <div class="small sub mt8"><span>${x.explain}</span></div></div>`).join("")}
+  <div class="mt16"><button class="btn btn-primary" data-go="ending">查看完整复盘 →</button></div>`;
+}
+
+/* ================= 结局 ================= */
+function renderEnding(){
+ $("#truthText").innerHTML=TRUTH.map(p=>`<span style="display:block;margin-bottom:10px">${p}</span>`).join("");
+ $("#timelineBody").innerHTML=TIMELINE.map(t=>`
+  <div class="tl-item"><b><span>${t.t}</span></b><div class="small sub"><span>${t.d}</span></div></div>`).join("");
+ $("#roleTable").innerHTML=ROLE_TABLE.map(r=>`
+  <tr><td><b><span>${r.r}</span></b></td><td><span>${r.p}</span></td><td class="small"><span>${r.e}</span></td><td class="small sub"><span>${r.c}</span></td></tr>`).join("");
+ $("#diffBody").innerHTML=DIFF.map(d=>`
+  <tr><td><b><span>${d.d}</span></b></td><td class="small"><span>${d.m}</span></td><td class="small sub"><span>${d.x}</span></td></tr>`).join("");
+ $("#glossaryBody").innerHTML=GLOSSARY.map(g=>`
+  <div><b><span>${g.en}</span></b> <span class="sub">${g.cn}</span><div class="tiny muted mt8"><span>${g.d}</span></div></div>`).join("");
+}
+
+/* ================= 3分钟导览 ================= */
+const TOUR=[
+ {v:"home",sel:".hero",t:"开场：这是“乙酰-CoA 失踪案”。3 分钟演示只走剧本杀主线，通路、调控与互联都在顶部导航。"},
+ {v:"select",sel:"#charGrid",t:"第一步：6 位执政官自由选择，也可随机分配；每位对应一个代谢板块。"},
+ {v:"script",sel:".script-head",t:"第二步：角色剧本含公开身份、个人任务、隐藏秘密、个人线索与中英考点。"},
+ {v:"script",sel:"#secretFlip",t:"秘密默认折叠，点击即可翻开——剧本杀的沉浸感来自“只给本人看”。",after:()=>{const f=$("#secretFlip");if(f)f.classList.add("open");}},
+ {v:"map",sel:"#mapBody",t:"第三步：完整通路图。点击任意反应行，展开酶、辅酶、能量与临床考点；左侧可切换八大模块与 TCA 中枢。",after:()=>{state.mod="ket";renderMap();const first=$("#mapBody .step-btn");if(first)first.parentElement.classList.add("open");}},
+ {v:"map",sel:".mod-tabs",t:"演示时可切到“酮体与奇数链”或“氨基酸/尿素”，对应案件关键线索。"},
+ {v:"clues",sel:"#clueBody",t:"第四步：三轮公共线索（现场化验→激素机制→鉴别诊断），点击卡片翻面。"},
+ {v:"vote",sel:"#voteBody",t:"第五步：投票指认。注意：酮体、PDH、尿素循环都只是“执行者”，真正的总开关是激素失衡。"},
+ {v:"vote",sel:"#submitVote",t:"可直接点“一键揭晓真相”，展示 DKA 机制与逐项解析。"},
+ {v:"ending",sel:"#truthText",t:"第六步：复盘含真相时间线、六角色对照表、鉴别诊断与中英术语。"}
+];
+let tourTimer=null;
+function startTour(){
+ state.tour={i:0};
+ $("#tourBar").classList.add("show");
+ tourStep();
+ clearInterval(tourTimer);
+ tourTimer=setInterval(()=>{if(state.tour){if(state.tour.i<TOUR.length-1){tourNext();}else{endTour();}}},9000);
+}
+function tourStep(){
+ const i=state.tour.i,step=TOUR[i];
+ $("#tourStep").textContent=`3分钟导览 ${i+1}/${TOUR.length}`;
+ $("#tourText").textContent=step.t;
+ $("#tourDots").innerHTML=TOUR.map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("");
+ go(step.v);
+ setTimeout(()=>{
+  if(step.after)step.after();
+  $$(".tour-spot").forEach(e=>e.classList.remove("tour-spot"));
+  const el=$(step.sel);if(el){el.classList.add("tour-spot");el.scrollIntoView({behavior:"smooth",block:"center"});}
+ },420);
+}
+function tourNext(){if(!state.tour)return;if(state.tour.i<TOUR.length-1){state.tour.i++;tourStep();}else{endTour();}}
+function tourPrev(){if(!state.tour)return;if(state.tour.i>0){state.tour.i--;tourStep();}}
+function endTour(){clearInterval(tourTimer);tourTimer=null;state.tour=null;$("#tourBar").classList.remove("show");$$(".tour-spot").forEach(e=>e.classList.remove("tour-spot"));}
+
+/* ================= 路由 ================= */
+function route(){
+ let v=(location.hash||"#/home").replace("#/","");
+ if(!document.getElementById("view-"+v))v="home";
+ $$(".view").forEach(x=>x.classList.remove("active"));
+ $("#view-"+v).classList.add("active");
+ setNavOn(v);
+ ({select:renderSelect,script:renderScript,map:renderMap,reg:renderReg,links:renderLinks,
+   clues:renderClues,vote:renderVote,ending:renderEnding}[v]||(()=>{}))();
+ window.scrollTo({top:0});
+}
+
+/* ================= 全局事件委托 ================= */
+document.addEventListener("click",e=>{
+ const goEl=e.target.closest("[data-go]");
+ if(goEl){go(goEl.dataset.go);return;}
+ const charEl=e.target.closest("[data-char]");
+ if(charEl){state.charId=charEl.dataset.char;renderSelect();renderScript();return;}
+ const modEl=e.target.closest("[data-mod]");
+ if(modEl){state.mod=modEl.dataset.mod;renderMap();return;}
+ const horEl=e.target.closest("[data-hormone]");
+ if(horEl){state.hormone=horEl.dataset.hormone;renderReg();return;}
+ const voteEl=e.target.closest("[data-vote]");
+ if(voteEl){state.vote=voteEl.dataset.vote;renderVote();return;}
+ const clueEl=e.target.closest("[data-clue]");
+ if(clueEl){clueEl.classList.toggle("open");return;}
+ const flipBtn=e.target.closest(".flip>button");
+ if(flipBtn){flipBtn.parentElement.classList.toggle("open");return;}
+ const stepBtn=e.target.closest(".step-btn");
+ if(stepBtn){stepBtn.parentElement.classList.toggle("open");return;}
+ const act=e.target.closest("[data-action]");
+ if(act){
+  const a=act.dataset.action;
+  if(a==="random"){state.charId=CHARACTERS[Math.floor(Math.random()*CHARACTERS.length)].id;renderSelect();toast("已随机分配："+charById(state.charId).code);}
+  if(a==="expandClues"){$$(".clue-flip").forEach(f=>f.classList.add("open"));}
+  if(a==="submitVote"){if(!state.vote){toast("请先选择一个选项");return;}showVerdict(state.vote);}
+  if(a==="reveal"){state.vote="truth";renderVote();showVerdict("truth");}
+  if(a==="tour"){startTour();}
+  if(a==="tourNext"){clearInterval(tourTimer);tourNext();}
+  if(a==="tourPrev"){clearInterval(tourTimer);tourPrev();}
+  if(a==="tourExit"){endTour();}
+ }
+});
+/* 按钮 data-action 绑定（静态 HTML 中未写 data-action 的，这里补） */
+$("#randomChar").dataset.action="random";
+$("#expandAllClues")&&($("#expandAllClues").dataset.action="expandClues");
+$("#submitVote").dataset.action="submitVote";
+$("#revealTruth").dataset.action="reveal";
+$("#tourBtn").dataset.action="tour";
+$("#heroTour").dataset.action="tour";
+$("#tourNext").dataset.action="tourNext";
+$("#tourPrev").dataset.action="tourPrev";
+$("#tourExit").dataset.action="tourExit";
+
+window.addEventListener("hashchange",route);
+renderNav();
+if(!location.hash){location.hash="#/home";}else{route();}
+</script>
+</body>
+</html>

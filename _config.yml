@@ -46,7 +46,9 @@ highlight:
   tab_replace: ""
   wrap: true
   hljs: false
-skip_render: admin/**/*
+skip_render:
+  - admin/**/*
+  - metabolic-city/**/*
 public_dir: public
 tag_map: null
 subtitle: 我是一口生亦！
