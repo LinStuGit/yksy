@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Metabolic Network Map · 代谢网络通路图</title>
 <style>
 :root{
@@ -12,11 +12,11 @@
   --green:#16a34a; --red:#dc2626; --amber:#ea580c; --cyan:#0891b2;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
+html,body{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
   font-family:"Inter","Segoe UI","PingFang SC","Microsoft YaHei",-apple-system,sans-serif;
-  background:var(--bg); color:var(--txt); overflow:hidden; height:100vh;
-  -webkit-font-smoothing:antialiased;
+  background:var(--bg); color:var(--txt); overflow:hidden; height:100vh; height:100dvh;
+  -webkit-font-smoothing:antialiased; overscroll-behavior:none;
 }
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 a{text-decoration:none}
@@ -24,18 +24,19 @@ a{text-decoration:none}
 /* ---------- toolbar ---------- */
 #toolbar{
   position:fixed; top:0; left:0; right:0; z-index:50;
-  background:rgba(255,255,255,.95); backdrop-filter:blur(12px);
+  background:rgba(255,255,255,.95); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
-  padding:10px 16px; display:flex; flex-wrap:wrap; gap:14px; align-items:center;
+  padding:calc(10px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) 10px calc(16px + env(safe-area-inset-left,0px));
+  display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center;
 }
-.brand{font-size:15px;font-weight:800;letter-spacing:.3px;white-space:nowrap;color:#111827}
+.brand{font-size:15px;font-weight:800;letter-spacing:.3px;white-space:nowrap;color:#111827;line-height:1.2}
 .brand small{display:block;font-size:11px;font-weight:500;color:var(--sub)}
-.grp{display:flex;align-items:center;gap:6px}
-.grp .glabel{font-size:11px;color:var(--mute);font-weight:600;letter-spacing:.4px;text-transform:uppercase;margin-right:2px}
+.grp{display:flex;align-items:center;gap:6px;flex:none;max-width:100%}
+.grp .glabel{font-size:11px;color:var(--mute);font-weight:600;letter-spacing:.4px;text-transform:uppercase;margin-right:2px;white-space:nowrap}
 .chip{
   font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;
   background:var(--panel2); border:1px solid var(--line2); color:#374151;
-  transition:.15s; white-space:nowrap;
+  transition:.15s; white-space:nowrap; line-height:1.25;
 }
 .chip:hover{border-color:var(--amber);color:#111827}
 .chip.on{color:#fff;font-weight:700}
@@ -96,27 +97,83 @@ a{text-decoration:none}
 
 /* ---------- legend / hint ---------- */
 #legend{
-  position:fixed;left:14px;bottom:14px;z-index:40;max-width:min(470px,46vw);
-  background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border:1px solid var(--line2);
-  border-radius:14px;padding:11px 13px;font-size:11.5px;color:#374151;line-height:1.55;
+  position:fixed;left:calc(14px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:45;
+  max-width:min(470px,46vw);max-height:min(48vh,440px);
+  background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line2);
+  border-radius:14px;font-size:11.5px;color:#374151;line-height:1.55;
   box-shadow:0 4px 16px rgba(17,24,39,.08);
+  display:flex;flex-direction:column;overflow:hidden;
 }
+#legend .legend-head{
+  display:flex;align-items:center;gap:10px;padding:9px 13px;width:100%;text-align:left;
+  font-size:12px;font-weight:700;color:#111827;white-space:nowrap;flex:none;
+}
+#legend .legend-caret{font-size:10px;color:var(--sub);transition:transform .15s;margin-left:auto}
+#legend.collapsed{border-radius:999px}
+#legend.collapsed .legend-body{display:none}
+#legend.collapsed .legend-caret{transform:rotate(-90deg)}
+#legend .legend-body{padding:0 13px 11px;overflow:auto;-webkit-overflow-scrolling:touch;min-height:0}
 #legend b{color:#111827}
-#legend .row{display:flex;align-items:center;gap:7px;margin-top:5px;flex-wrap:wrap}
-#legend .sw{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+#legend .row{display:flex;align-items:center;gap:5px 7px;margin-top:5px;flex-wrap:wrap}
+#legend .sw{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none;margin-right:4px;vertical-align:-1px}
 #hint{
-  position:fixed;right:14px;bottom:14px;z-index:40;text-align:right;
+  position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;text-align:right;
+  max-width:min(340px,calc(100vw - 28px));
   background:rgba(255,255,255,.96);border:1px solid var(--line2);border-radius:12px;
   padding:9px 12px;font-size:11px;color:#4b5563;line-height:1.5;box-shadow:0 4px 16px rgba(17,24,39,.08);
 }
 #hint b{color:#111827}
 #hint .status{color:var(--cyan);font-weight:700}
+
+/* ---------- responsive: medium screens ---------- */
+@media (max-width:1100px){
+  #toolbar{gap:8px 10px;padding-left:calc(12px + env(safe-area-inset-left,0px));padding-right:calc(12px + env(safe-area-inset-right,0px))}
+  .sep{display:none}
+  .brand{font-size:14px}
+  .chip{font-size:12px;padding:6px 10px}
+  .grp{gap:5px}
+}
+/* ---------- responsive: tablet / phone ---------- */
+@media (max-width:760px){
+  #toolbar{gap:6px 7px;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px;padding-left:calc(10px + env(safe-area-inset-left,0px));padding-right:calc(10px + env(safe-area-inset-right,0px))}
+  .brand{flex:1 1 100%;display:flex;align-items:baseline;gap:8px;min-width:0;font-size:14px;overflow:hidden}
+  .brand small{display:inline;font-size:10.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .grp{gap:4px}
+  .grp .glabel{display:none}
+  .chip{font-size:11.5px;padding:5px 9px}
+  #legend{font-size:11px;max-width:calc(100vw - 28px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}
+  #legend .legend-head{padding:8px 12px}
+  #legend .legend-body{padding:0 12px 10px}
+  #hint{font-size:10.5px;padding:7px 10px;max-width:calc(62vw - 14px)}
+  #hint .hint-tip{display:none}
+}
+@media (max-width:480px){
+  .chip{font-size:11px;padding:5px 8px}
+  #toolbar{gap:5px 6px}
+  #zoomOut,#zoomIn{min-width:28px;text-align:center}
+}
+/* ---------- responsive: short / landscape screens ---------- */
+@media (max-height:520px){
+  #toolbar{gap:4px 6px;padding-top:calc(5px + env(safe-area-inset-top,0px));padding-bottom:5px}
+  .brand{font-size:12.5px;flex:1 1 auto;overflow:hidden}
+  .brand small{display:none}
+  .grp .glabel{display:none}
+  .sep{display:none}
+  .chip{font-size:11px;padding:4px 8px}
+  #legend{max-height:56vh}
+  #hint{font-size:10px;padding:5px 8px}
+  #hint .hint-tip{display:none}
+}
+/* ---------- touch devices: slightly larger hit targets ---------- */
+@media (pointer:coarse) and (min-height:521px){
+  .chip{padding-top:7px;padding-bottom:7px}
+}
 </style>
 </head>
 <body>
 
 <div id="toolbar">
-  <div class="brand">Metabolic Network Map<small>Integrated metabolic pathways · 代谢网络通路图</small></div>
+  <div class="brand"><span id="brand-title">Metabolic Network Map</span><small id="brand-sub">Integrated metabolic pathways · 代谢网络通路图</small></div>
   <div class="sep"></div>
 
   <div class="grp">
@@ -165,7 +222,12 @@ a{text-decoration:none}
   </div>
 </div>
 
-<div id="legend"></div>
+<div id="legend">
+  <button class="legend-head" id="legendToggle" type="button" aria-expanded="true">
+    <span class="legend-title" id="legendTitle">Legend</span><span class="legend-caret" aria-hidden="true">▾</span>
+  </button>
+  <div class="legend-body" id="legendBody"></div>
+</div>
 <div id="hint"></div>
 
 <script>
@@ -413,12 +475,35 @@ const boxesDiv = document.getElementById('boxes');
 const nodesDiv = document.getElementById('nodes');
 const viewport = document.getElementById('viewport');
 const toolbar = document.getElementById('toolbar');
+const legendEl = document.getElementById('legend');
+const legendToggle = document.getElementById('legendToggle');
+const legendBody = document.getElementById('legendBody');
+const legendTitle = document.getElementById('legendTitle');
+const hintEl = document.getElementById('hint');
+/* legend is open by default only on large desktop screens; a pill elsewhere */
+const MQ_LARGE = window.matchMedia('(min-width: 1700px) and (min-height: 1000px)');
+const MQ_COARSE = window.matchMedia('(pointer: coarse)');
 /* keep the map viewport below the wrapping toolbar on narrow screens */
 function syncToolbar(){
-  document.documentElement.style.setProperty('--tbh', toolbar.offsetHeight + 'px');
+  const h = toolbar.offsetHeight;
+  const cur = parseFloat(document.documentElement.style.getPropertyValue('--tbh')) || 0;
+  if(Math.abs(h - cur) > 0.5){
+    document.documentElement.style.setProperty('--tbh', h + 'px');
+  }
 }
-syncToolbar();
-window.addEventListener('resize', ()=>{ syncToolbar(); fit(); });
+let legendOpen = MQ_LARGE.matches;
+let legendUserSet = false;
+function setLegendOpen(open){
+  legendOpen = open;
+  legendEl.classList.toggle('collapsed', !open);
+  legendToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+legendToggle.addEventListener('click', ()=>{
+  legendUserSet = true;
+  setLegendOpen(!legendOpen);
+  if(autoFit) fit();
+});
+setLegendOpen(legendOpen);
 
 const LANG_LABELS = {
   title:{en:"Metabolic Network Map",zh:"代谢网络通路图"},
@@ -432,6 +517,7 @@ const LANG_LABELS = {
   promoted:{en:"promoted",zh:"促进"}, inhibited:{en:"inhibited",zh:"抑制"},
   organs:{en:"Organs",zh:"部位"}, states:{en:"States",zh:"状态"},
   drag:{en:"drag to pan",zh:"拖拽平移"}, wheel:{en:"wheel to zoom",zh:"滚轮缩放"},
+  touch_drag:{en:"drag to pan",zh:"单指拖动"}, pinch:{en:"pinch to zoom",zh:"双指缩放"},
   hint_default:{en:"Click a button to spotlight the matching pathways.",zh:"点击按钮高亮对应通路。"}
 };
 
@@ -619,7 +705,8 @@ function render(){
 }
 
 function buildLegend(){
-  const d=document.getElementById('legend');
+  const d=legendBody;
+  legendTitle.textContent=txt('legend');
   const swatches=[
     ['#2563eb', lang==='zh'?'糖酵解':'Glycolysis'],
     ['#0369a1', lang==='zh'?'糖原':'Glycogen'],
@@ -637,7 +724,7 @@ function buildLegend(){
     ['#0f766e', lang==='zh'?'糖异生':'Gluconeogenesis'],
     ['#111111', lang==='zh'?'乙酰-CoA 枢纽':'Acetyl-CoA hub']
   ];
-  let h='<b>'+txt('legend')+'</b><div class="row">';
+  let h='<div class="row">';
   swatches.forEach(s=>{
     h+=`<span><span class="sw" style="background:${s[0]}"></span>${s[1]}</span>`;
   });
@@ -650,14 +737,16 @@ function buildLegend(){
 }
 
 function buildHint(){
-  const d=document.getElementById('hint');
+  const d=hintEl;
   let status='';
   if(H.hormone){ status = txt(H.hormone.toLowerCase()); }
   else if(H.organ){ status = txt(H.organ.toLowerCase()); }
   else if(H.state){ status = txt(H.state.toLowerCase()); }
+  const pan = MQ_COARSE.matches ? txt('touch_drag') : txt('drag');
+  const zoom = MQ_COARSE.matches ? txt('pinch') : txt('wheel');
   let h='';
   if(status) h+=`<span class="status">${status}</span><br>`;
-  h += txt('drag')+' · '+txt('wheel')+'<br>'+txt('hint_default');
+  h += `${pan} · ${zoom}<br><span class="hint-tip">${txt('hint_default')}</span>`;
   d.innerHTML=h;
 }
 
@@ -680,8 +769,11 @@ function setLang(l){
   });
   document.getElementById('clearBtn').textContent = lang==='zh'?'清除':'Clear';
   document.getElementById('fitBtn').textContent = lang==='zh'?'适应':'Fit';
+  document.getElementById('brand-title').textContent=txt('title');
   document.getElementById('brand-sub').textContent=txt('subtitle');
+  document.documentElement.lang = lang==='zh'?'zh-CN':'en';
   render();
+  handleResize();
 }
 
 /* ---------- highlight selection ---------- */
@@ -699,27 +791,121 @@ function applySelection(g,v){
 
 /* ---------- pan / zoom ---------- */
 let view={x:0,y:0,k:0.9};
+let autoFit=true;      // true while the view is auto-fitted to the viewport
+let fitK=0.12;         // scale computed by the last fit()
+const ZOOM_MAX=3.2;
+function zoomMin(){ return Math.min(0.12, fitK*0.8); }
+function clampK(k){ return Math.min(Math.max(k, zoomMin()), ZOOM_MAX); }
 function applyView(){
   stage.style.transform=`translate(${view.x}px,${view.y}px) scale(${view.k})`;
 }
+/* real bounding box of the network (group boxes + nodes of the current language) */
+function contentBounds(){
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+  G.forEach(g=>{
+    x0=Math.min(x0,g[3]); y0=Math.min(y0,g[4]);
+    x1=Math.max(x1,g[3]+g[5]); y1=Math.max(y1,g[4]+g[6]);
+  });
+  N.forEach(n=>{
+    const nm=NM[n[0]], w=nodeW(nm), h=nodeH(nm);
+    x0=Math.min(x0,n[3]-w/2); x1=Math.max(x1,n[3]+w/2);
+    y0=Math.min(y0,n[4]-h/2); y1=Math.max(y1,n[4]+h/2);
+  });
+  const m=24;
+  return {x:x0-m, y:y0-m-14, w:(x1-x0)+m*2, h:(y1-y0)+m*2+14};
+}
+function computeFit(availHeight){
+  const b=contentBounds();
+  const vw=viewport.clientWidth, vh=viewport.clientHeight;
+  const pad=Math.max(8, Math.min(vw,vh)*0.02);
+  const availW=Math.max(vw-pad*2, 40);
+  const availH=Math.max(availHeight, 40);
+  const k=Math.min(availW/b.w, availH/b.h);
+  return {
+    b, pad, vw, vh, k,
+    x: pad+(availW-b.w*k)/2-b.x*k,
+    y: pad+(availH-b.h*k)/2-b.y*k,
+  };
+}
 function fit(){
-  const W=5000, H=3900;
-  const k=Math.min(viewport.clientWidth/W, viewport.clientHeight/H)*0.96;
-  view.k=k;
-  view.x=(viewport.clientWidth - W*k)/2;
-  view.y=(viewport.clientHeight - H*k)/2;
+  const vw=viewport.clientWidth, vh=viewport.clientHeight;
+  if(!vw||!vh) return;
+  const pad=Math.max(8, Math.min(vw,vh)*0.02);
+  let f=computeFit(vh-pad*2);
+  // keep the network clear of the legend pill/panel and the hint box
+  const vr=viewport.getBoundingClientRect();
+  const lr=legendEl.getBoundingClientRect(), hr=hintEl.getBoundingClientRect();
+  const makeCr=f=>({
+    left:vr.left+f.x+f.b.x*f.k, right:vr.left+f.x+(f.b.x+f.b.w)*f.k,
+    top:vr.top+f.y+f.b.y*f.k, bottom:vr.top+f.y+(f.b.y+f.b.h)*f.k,
+  });
+  const hit=(c,r)=>c.left<r.right && c.right>r.left && c.top<r.bottom && c.bottom>r.top;
+  const cr=makeCr(f);
+  if(hit(cr,lr) || hit(cr,hr)){
+    let best=null;
+    const consider=c=>{ if(c && c.k>0 && (!best || c.k>best.k)) best=c; };
+    const fits=c=>{ const b=makeCr(c); return b.left>=vr.left+pad-0.5 && b.right<=vr.right-pad+0.5 && b.top>=vr.top+pad-0.5 && b.bottom<=vr.bottom-pad+0.5 && !hit(b,lr) && !hit(b,hr); };
+    // 1) keep full size and slide horizontally
+    const dxR=hit(cr,lr) ? lr.right+8-cr.left : 0;
+    if(dxR>0){ const s={...f, x:f.x+dxR}; if(fits(s)) consider(s); }
+    const dxL=hit(cr,hr) ? cr.right-(hr.left-8) : 0;
+    if(dxL>0){ const s={...f, x:f.x-dxL}; if(fits(s)) consider(s); }
+    // 2) full height, centred in the horizontal gap between legend and hint
+    const gapL=lr.right+8, gapR=hr.left-8;
+    if(gapR-gapL>200){
+      const k2=Math.min((gapR-gapL)/f.b.w, (vh-pad*2)/f.b.h);
+      const c2={
+        b:f.b, pad, k:k2,
+        x:gapL+(gapR-gapL-f.b.w*k2)/2-f.b.x*k2,
+        y:pad+(vh-pad*2-f.b.h*k2)/2-f.b.y*k2,
+      };
+      if(fits(c2)) consider(c2);
+    }
+    // 3) shrink into the space above both overlays
+    const top=Math.min(lr.top, hr.top);
+    const c3=computeFit(vh-pad*2-Math.max(0, vr.bottom-top+8));
+    consider(c3);
+    if(best) f=best;
+  }
+  fitK=f.k;
+  view.k=f.k; view.x=f.x; view.y=f.y;
+  autoFit=true;
   applyView();
 }
+/* zoom keeping the viewport point (cx,cy) fixed on screen */
+function zoomAt(nk, cx, cy){
+  nk=clampK(nk);
+  if(nk===view.k) return;
+  view.x=cx-(cx-view.x)*(nk/view.k);
+  view.y=cy-(cy-view.y)*(nk/view.k);
+  view.k=nk;
+  autoFit=false;
+  applyView();
+}
+function zoomCenter(factor){
+  zoomAt(view.k*factor, viewport.clientWidth/2, viewport.clientHeight/2);
+}
+/* double click / double tap: toggle between fit-all and a readable close-up */
+function toggleZoomAt(cx, cy){
+  if(view.k < fitK*1.6){
+    const target = Math.max(fitK*2.4, MQ_COARSE.matches ? 0.95 : 0.75);
+    zoomAt(target, cx, cy);
+  }else{
+    fit();
+  }
+}
+viewport.addEventListener('dblclick',e=>{
+  // touch devices are handled by the double-tap logic below
+  if(MQ_COARSE.matches || Date.now()-lastTouchAt<800) return;
+  const r=viewport.getBoundingClientRect();
+  toggleZoomAt(e.clientX-r.left, e.clientY-r.top);
+});
 viewport.addEventListener('wheel',e=>{
   e.preventDefault();
   const rect=viewport.getBoundingClientRect();
   const mx=e.clientX-rect.left, my=e.clientY-rect.top;
   const factor=Math.pow(1.0015,-e.deltaY);
-  const nk=Math.min(Math.max(view.k*factor,0.12),3.2);
-  view.x = mx - (mx-view.x)*(nk/view.k);
-  view.y = my - (my-view.y)*(nk/view.k);
-  view.k=nk;
-  applyView();
+  zoomAt(view.k*factor, mx, my);
 },{passive:false});
 
 let dragging=false, sx=0, sy=0, ox=0, oy=0;
@@ -731,14 +917,21 @@ viewport.addEventListener('mousedown',e=>{
 window.addEventListener('mousemove',e=>{
   if(!dragging) return;
   view.x=ox+(e.clientX-sx); view.y=oy+(e.clientY-sy);
+  autoFit=false;
   applyView();
 });
 window.addEventListener('mouseup',()=>{ dragging=false; viewport.classList.remove('dragging'); });
 
-/* ---------- touch pan / pinch zoom ---------- */
-let touchState=null;
+/* ---------- touch pan / pinch zoom / double tap ---------- */
+let touchState=null, tapStart=null, lastTap=0, lastTapX=0, lastTapY=0, lastTouchAt=0;
 const touchDist=(a,b)=>Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY);
 viewport.addEventListener('touchstart',e=>{
+  lastTouchAt=Date.now();
+  if(e.touches.length===1){
+    tapStart={x:e.touches[0].clientX, y:e.touches[0].clientY, t:Date.now(), moved:false};
+  }else{
+    tapStart=null;
+  }
   if(e.target.closest('.node')||e.target.closest('.chip')) return;
   if(e.touches.length===1){
     touchState={mode:'pan',x:e.touches[0].clientX,y:e.touches[0].clientY,ox:view.x,oy:view.y};
@@ -751,28 +944,87 @@ viewport.addEventListener('touchstart',e=>{
   }
 },{passive:true});
 viewport.addEventListener('touchmove',e=>{
+  if(tapStart){
+    if(e.touches.length!==1) tapStart=null;
+    else if(Math.hypot(e.touches[0].clientX-tapStart.x, e.touches[0].clientY-tapStart.y)>10) tapStart.moved=true;
+  }
   if(!touchState) return;
   e.preventDefault();
   const r=viewport.getBoundingClientRect();
   if(touchState.mode==='pan'&&e.touches.length===1){
     view.x=touchState.ox+(e.touches[0].clientX-touchState.x);
     view.y=touchState.oy+(e.touches[0].clientY-touchState.y);
+    autoFit=false;
     applyView();
   }else if(touchState.mode==='pinch'&&e.touches.length===2){
     const d=touchDist(e.touches[0],e.touches[1]);
-    const nk=Math.min(Math.max(touchState.k*d/touchState.d,0.12),3.2);
+    const nk=clampK(touchState.k*d/touchState.d);
     const mx=(e.touches[0].clientX+e.touches[1].clientX)/2-r.left;
     const my=(e.touches[0].clientY+e.touches[1].clientY)/2-r.top;
     view.x=mx-(touchState.mx-touchState.ox)*(nk/touchState.k);
     view.y=my-(touchState.my-touchState.oy)*(nk/touchState.k);
     view.k=nk;
+    autoFit=false;
     applyView();
   }
 },{passive:false});
-viewport.addEventListener('touchend',e=>{ if(e.touches.length===0) touchState=null; });
+viewport.addEventListener('touchend',e=>{
+  if(e.touches.length===0) touchState=null;
+  if(tapStart && !tapStart.moved && e.changedTouches.length===1 && Date.now()-tapStart.t<350){
+    const t=e.changedTouches[0], now=Date.now();
+    if(now-lastTap<320 && Math.hypot(t.clientX-lastTapX, t.clientY-lastTapY)<30){
+      const r=viewport.getBoundingClientRect();
+      toggleZoomAt(t.clientX-r.left, t.clientY-r.top);
+      lastTap=0;
+    }else{
+      lastTap=now; lastTapX=t.clientX; lastTapY=t.clientY;
+    }
+  }
+  if(e.touches.length===0) tapStart=null;
+},{passive:true});
 
-document.getElementById('zoomIn').addEventListener('click',()=>{ view.k=Math.min(view.k*1.2,3.2); applyView(); });
-document.getElementById('zoomOut').addEventListener('click',()=>{ view.k=Math.max(view.k/1.2,0.12); applyView(); });
+/* ---------- responsive refit on resize / orientation change ---------- */
+let lastVW=0, lastVH=0, resizeRaf=0;
+function handleResize(){
+  resizeRaf=0;
+  syncToolbar();
+  // follow the breakpoint unless the user manually toggled the legend
+  if(!legendUserSet && legendOpen !== MQ_LARGE.matches) setLegendOpen(MQ_LARGE.matches);
+  const w=viewport.clientWidth, h=viewport.clientHeight;
+  if(!w||!h) return;
+  if(autoFit || !lastVW || !lastVH){
+    fit();
+  }else{
+    // keep the same world point in the middle of the viewport
+    view.x+=(w-lastVW)/2;
+    view.y+=(h-lastVH)/2;
+    applyView();
+  }
+  lastVW=w; lastVH=h;
+}
+function scheduleResize(){
+  if(resizeRaf) return;
+  resizeRaf=requestAnimationFrame(handleResize);
+}
+window.addEventListener('resize', ()=>{ scheduleResize(); setTimeout(scheduleResize, 160); });
+window.addEventListener('orientationchange', ()=>{ scheduleResize(); setTimeout(scheduleResize, 180); setTimeout(scheduleResize, 420); });
+if(window.visualViewport && window.visualViewport.addEventListener){
+  window.visualViewport.addEventListener('resize', scheduleResize);
+}
+/* toolbar height changes asynchronously when fonts / wrapping settle */
+if(window.ResizeObserver){
+  new ResizeObserver(()=>scheduleResize()).observe(toolbar);
+}
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(()=>scheduleResize()).catch(()=>{});
+}
+window.addEventListener('load', ()=>{
+  scheduleResize();
+  setTimeout(scheduleResize, 180);
+});
+
+document.getElementById('zoomIn').addEventListener('click',()=>zoomCenter(1.25));
+document.getElementById('zoomOut').addEventListener('click',()=>zoomCenter(1/1.25));
 document.getElementById('fitBtn').addEventListener('click',fit);
 document.getElementById('clearBtn').addEventListener('click',()=>{
   H={organ:null,state:null,hormone:null};
@@ -786,10 +1038,9 @@ document.querySelectorAll('.chip[data-g]').forEach(c=>{
 });
 
 /* ---------- init ---------- */
-const bs=document.createElement('small'); bs.id='brand-sub';
-document.querySelector('.brand').appendChild(bs);
 setLang('en');
 fit();
+lastVW=viewport.clientWidth; lastVH=viewport.clientHeight;
 </script>
 </body>
 </html>
