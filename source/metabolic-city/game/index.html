@@ -6,6 +6,7 @@
 <title>代谢之城 · 乙酰-CoA 失踪案 | 生化代谢剧本杀</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;800;900&family=Inter:wght@400;600;700;800&display=swap">
 <style>
+
 :root{
   --bg:#0b0a16; --bg2:#121024; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.07);
   --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
@@ -78,6 +79,18 @@ main{padding:34px 0 90px;min-height:70vh}
 .tag.amber{background:rgba(255,200,87,.13);color:#ffe3a3;border-color:rgba(255,200,87,.32)}
 .tag.red{background:rgba(251,113,133,.13);color:#ffc2cb;border-color:rgba(251,113,133,.32)}
 .tag.pink{background:rgba(244,114,182,.13);color:#ffc6e4;border-color:rgba(244,114,182,.32)}
+/* ---------- host pick (scenario selector) ---------- */
+.host-pick{border:1px solid rgba(196,181,253,.45);background:linear-gradient(150deg,rgba(139,92,246,.14),rgba(18,16,36,.5))}
+.scenario-row{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:640px){.scenario-row{grid-template-columns:1fr}}
+.scenario-btn{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 16px;border-radius:14px;cursor:pointer;
+  background:rgba(18,16,36,.6);border:1px solid var(--line2);transition:.18s;font-family:inherit;color:var(--txt)}
+.scenario-btn .ci{font-size:24px}
+.scenario-btn b{display:block;font-size:15px}
+.scenario-btn i{display:block;font-style:normal;font-size:12.5px;color:var(--mute);margin-top:3px}
+.scenario-btn:hover{border-color:var(--cc,#c4b5fd);transform:translateY(-2px)}
+.scenario-btn.on{border-color:var(--cc,#c4b5fd);box-shadow:0 0 0 2px var(--cc,#c4b5fd),0 12px 30px rgba(0,0,0,.3);background:color-mix(in srgb,var(--cc,#c4b5fd) 14%,rgba(18,16,36,.6))}
+.scenario-btn.on::after{content:"✓ 已选";margin-left:auto;font-size:12px;font-weight:700;color:var(--cc,#c4b5fd)}
 .muted{color:var(--mute)} .sub{color:var(--sub)} .small{font-size:13px} .tiny{font-size:12px}
 .mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
 .center{text-align:center}
@@ -248,6 +261,33 @@ td .en{color:var(--mute);font-size:12px}
 @media(max-width:760px){.glossary{grid-template-columns:1fr}}
 .glossary div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:13.3px}
 .glossary b{color:var(--cyan)}
+/* ---------- choices & three endings ---------- */
+.choice-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.choice-row{grid-template-columns:1fr}}
+.choice-btn{display:flex;gap:11px;align-items:flex-start;text-align:left;padding:13px 14px;border-radius:14px;
+  border:1px solid var(--line);background:var(--panel);transition:.18s}
+.choice-btn:hover{border-color:var(--cc)}
+.choice-btn.on{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 14%,transparent);box-shadow:0 0 0 1px var(--cc)}
+.choice-btn .ci{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:18px;
+  background:color-mix(in srgb,var(--cc) 18%,transparent);border:1px solid color-mix(in srgb,var(--cc) 45%,transparent)}
+.choice-btn .ct b{display:block;font-size:14.5px}
+.choice-btn .ct i{display:block;font-size:12.3px;color:var(--sub);font-style:normal;margin-top:3px}
+.lean-summary{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:13px 16px;border-radius:14px;
+  border:1px solid var(--line2);background:var(--panel);margin-bottom:16px;font-size:13.3px}
+.lean-summary b{color:var(--amber)}
+.lean-summary span{color:var(--sub)}
+.lean-summary em{font-style:normal;font-weight:900;color:var(--txt);margin-left:3px}
+.lean-summary .hint{flex-basis:100%;color:var(--mute);font-size:12.3px}
+.recap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:760px){.recap-grid{grid-template-columns:1fr 1fr}}
+.recap{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.recap b{display:block;font-size:12px;color:var(--mute);margin-bottom:6px;letter-spacing:.04em}
+.recap span{font-size:13.6px}
+.recap.hl{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 12%,transparent)}
+.recap.hl span{font-weight:800;color:var(--txt)}
+.treat{border-left:3px solid var(--amber);background:rgba(255,200,87,.08);border-radius:0 12px 12px 0;
+  padding:12px 16px;font-size:13.8px;color:var(--sub)}
+.treat::before{content:"💊 治疗与机制印证：";color:#ffe3a3;font-weight:800}
 /* ---------- tour ---------- */
 .tour-bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);z-index:90;width:min(720px,92vw);
   background:rgba(20,16,40,.96);border:1px solid var(--purple);border-radius:18px;padding:16px 18px;box-shadow:var(--shadow);transition:transform .35s}
@@ -359,6 +399,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
   .mod-tabs,.char-switch{position:static}
   .tour-bar{bottom:8px}
 }
+
 </style>
 </head>
 <body>
@@ -376,11 +417,17 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
 <main class="wrap">
   <!-- ============ 首页 ============ -->
   <section class="view active" id="view-home">
+    <div class="card host-pick">
+      <div class="sec-title"><span class="ic">🎭</span><span>主持人选本（先选定剧本，再开始游戏）</span></div>
+      <p class="small sub">两套剧本对应两种相反的代谢危机与真相：<b style="color:#c4b5fd">胰岛素缺乏 → 高血糖酮症酸中毒（DKA）</b> 或 <b style="color:#c4b5fd">胰高血糖素缺乏 → 反复空腹低血糖</b>。选定后，案件背景、公共线索、投票判定与结局都会随之切换。</p>
+      <div class="scenario-row mt12" id="scenarioRow"></div>
+    </div>
+
     <div class="hero">
       <a href="/metabolic-city/" style="display:inline-block;margin-bottom:10px;font-size:13px;color:#c4b5fd;text-decoration:none">← 返回代谢网络通路图</a><br>
       <span class="eyebrow">生化代谢 · 互动剧本杀 / 课堂展示</span>
       <h1>乙酰-CoA 失踪案<br><span class="grad">谁在一夜之间关掉了代谢之城的能量中枢？</span></h1>
-      <p>深夜，线粒体警报响彻全城：ATP 骤降、血糖飙升、酮体堆积、呼吸出现烂苹果味。六大通路执政官被紧急召集。你将自由选择角色，翻阅各自的秘密与线索，在完整的代谢网络中推理出真正的"总开关"。</p>
+      <p>深夜，线粒体警报响彻全城。两套剧本、两种相反的代谢危机等你侦破：<b style="color:#c4b5fd">胰岛素缺乏</b>导致的高血糖酮症酸中毒，或<b style="color:#c4b5fd">胰高血糖素缺乏</b>导致的反复低血糖。由主持人先选定剧本，玩家再选角、收集线索、指认真凶。</p>
       <div class="hero-actions">
         <button class="btn btn-primary" data-go="select">🎭 自由选角，开始推理</button>
         <button class="btn btn-amber" id="heroTour">⚡ 3分钟快速演示</button>
@@ -390,28 +437,22 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
         <div class="stat"><b>8</b><span>大代谢模块</span></div>
         <div class="stat"><b>6</b><span>可扮演角色</span></div>
         <div class="stat"><b>60+</b><span>关键反应与酶</span></div>
-        <div class="stat"><b>3</b><span>轮线索推理</span></div>
+        <div class="stat"><b>2</b><span>套剧本结局</span></div>
       </div>
     </div>
 
     <div class="hero-grid mt24">
-      <div class="card">
-        <h3>📖 案件背景</h3>
-        <p class="lead">代谢之城以 <b style="color:#ffe3a3">乙酰-CoA</b> 为中央枢纽，碳水、脂质、氨基酸、核苷酸四大部门在此交汇。一夜之间，中枢输出紊乱：糖酵解与糖原合成被压制，脂肪大量动员、酮体涌入血液，蛋白质被拆解、尿素升高，而 ATP 仍在下降。</p>
-        <p class="lead mt12">六位执政官各执一词。有人怀疑糖酵解的限速酶被下毒，有人指向脂代谢的"酮体毒素"，还有人咬定尿素循环或核苷酸合成出了故障。<b style="color:#c4b5fd">真相只有一个：这不是某个酶的突变，而是激素总开关被拨到了"饥饿/应激"模式。</b></p>
-        <div class="mt16" style="display:flex;gap:10px;flex-wrap:wrap">
-          <span class="tag red">高血糖</span><span class="tag red">酮症</span><span class="tag red">代谢性酸中毒</span>
-          <span class="tag amber">胰岛素↓</span><span class="tag amber">胰高血糖素↑</span><span class="tag cyan">Kussmaul 呼吸</span>
-        </div>
-      </div>
+      <div class="card" id="caseCard"></div>
       <div class="casefile">
         <h4>🕵 本局玩法（约 45–60 分钟 / 演示 3 分钟）</h4>
         <ul>
+          <li>主持人先选本：胰岛素缺乏 / 胰高血糖素缺乏，两套剧本真相不同</li>
           <li>自由选择 1 名执政官，阅读公开身份、隐藏秘密与个人任务</li>
           <li>在「通路图」中点击任意反应，查看酶、辅酶与考点</li>
-          <li>三轮公共线索，逐步排除"酶缺陷"的误导</li>
-          <li>投票指认元凶，揭晓激素失衡与 DKA 机制</li>
-          <li>复盘对照：氧化/合成调控、通路互联、中英术语</li>
+          <li>四轮公共线索，随剧本切换，逐步排除"酶缺陷"与"反方向激素"的误导</li>
+          <li>剧本抉择 ① + 综合判断 ②：记录你对真相的推理倾向</li>
+          <li>投票指认：酶是"执行者"、激素才是"总开关"，判定是否命中本剧本真相</li>
+          <li>复盘对照：结局机制、化验特征、鉴别诊断与中英术语</li>
         </ul>
       </div>
     </div>
@@ -496,7 +537,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
   <section class="view" id="view-clues">
     <span class="eyebrow">STEP 4 · CLUES</span>
     <h2 class="h-title">公共线索墙</h2>
-    <p class="h-sub">三轮线索：现场症状与化验 → 激素机制 → 鉴别诊断。点击卡片翻面。</p>
+    <p class="h-sub">四轮线索（随剧本切换）：现场症状与化验 → 激素机制 → 鉴别诊断 → 三位激素嫌疑人。点击卡片翻面。</p>
     <div id="clueBody"></div>
   </section>
 
@@ -504,7 +545,7 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
   <section class="view" id="view-vote">
     <span class="eyebrow">STEP 5 · VOTE</span>
     <h2 class="h-title">指认元凶</h2>
-    <p class="h-sub">你认为导致代谢崩溃的"总开关"是谁？选择后查看判定与逐条解析（演示时可直接"一键揭晓真相"）。</p>
+    <p class="h-sub">六位酶/通路只是"执行者"，真正的总开关是激素失衡。请结合线索与抉择，判断三位激素嫌疑人（胰岛素、胰高血糖素、肾上腺素）中究竟是谁在作祟（演示时可直接"一键揭晓真相"）。</p>
     <div class="mt20" id="voteBody"></div>
     <div class="mt16" style="display:flex;gap:12px;flex-wrap:wrap">
       <button class="btn btn-primary" id="submitVote">提交指认</button>
@@ -516,11 +557,33 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
   <!-- ============ 复盘 ============ -->
   <section class="view" id="view-ending">
     <span class="eyebrow">STEP 6 · DEBRIEF</span>
-    <h2 class="h-title">真相复盘与考点对照</h2>
-    <div class="card mt16">
-      <h3>🎯 真相：胰岛素缺乏 / 胰高血糖素占优 → 糖尿病酮症酸中毒（DKA）</h3>
+    <h2 class="h-title">真相复盘与结局</h2>
+    <div class="card mt16" style="border-color:rgba(255,255,255,.14)">
+      <h3 id="endingTitle">🎭 结局 · 真相复盘</h3>
+      <p class="lead" id="verdictText"></p>
+      <hr class="sep">
       <p class="lead" id="truthText"></p>
       <div class="timeline mt16" id="timelineBody"></div>
+      <div class="treat mt16" id="treatmentText"></div>
+    </div>
+
+    <h3 class="mt24" style="font-size:19px">🧪 化验与临床表现特征</h3>
+    <div class="tbl-wrap mt12">
+      <table>
+        <thead><tr><th>指标</th><th>本案特征</th></tr></thead>
+        <tbody id="labsBody"></tbody>
+      </table>
+    </div>
+
+    <h3 class="mt24" style="font-size:19px">🕵 你的抉择回放（如何推出本结局）</h3>
+    <div class="card mt12" id="choiceRecap"></div>
+
+    <h3 class="mt24" style="font-size:19px">🩺 为什么不是其他嫌疑人</h3>
+    <div class="tbl-wrap mt12">
+      <table>
+        <thead><tr><th>备选凶手</th><th>它会导致</th><th>与本案的区别</th></tr></thead>
+        <tbody id="diffBody"></tbody>
+      </table>
     </div>
 
     <h3 class="mt24" style="font-size:19px">👥 六角色 × 通路 × 关键酶 × 临床联系</h3>
@@ -531,19 +594,13 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
       </table>
     </div>
 
-    <h3 class="mt24" style="font-size:19px">🩺 鉴别诊断：为什么不是"某个酶坏了"</h3>
-    <div class="tbl-wrap mt12">
-      <table>
-        <thead><tr><th>疾病 / 缺陷</th><th>关键机制</th><th>与本案（高血糖+高酮+酸中毒）的区别</th></tr></thead>
-        <tbody id="diffBody"></tbody>
-      </table>
-    </div>
-
     <h3 class="mt24" style="font-size:19px">🔤 中英术语速查</h3>
     <div class="glossary mt12" id="glossaryBody"></div>
 
     <div class="mt24" style="display:flex;gap:12px;flex-wrap:wrap">
-      <button class="btn btn-primary" data-go="select">↺ 换个角色再玩一次</button>
+      <button class="btn btn-ghost" data-go="vote">↺ 重新指认</button>
+      <button class="btn btn-ghost" data-go="select">↺ 换个角色再玩一次</button>
+      <button class="btn btn-amber" data-action="reset">🔄 重置全部抉择，重新开始</button>
     </div>
   </section>
 
@@ -566,8 +623,8 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
   </div>
 </div>
 <div class="toast" id="toast"></div>
-
 <script>
+
 "use strict";
 /* ================= 数据：八大模块 + TCA ================= */
 const MODULES=[
@@ -730,6 +787,13 @@ const REG={
     {path:"酮体生成",dir:"up",text:"乙酰-CoA 增多、OAA 被糖异生消耗，酮体大量生成"},
     {path:"脂肪酸 / 胆固醇合成",dir:"down",text:"磷酸化抑制 ACC、HMG-CoA 还原酶"},
     {path:"肌肉蛋白分解 / 尿素",dir:"up",text:"氨基酸用于糖异生，氨经尿素循环排出"}
+   ]},
+  {id:"epi",name:"肾上腺素 Epinephrine",en:"应激 / 战斗-逃跑激素",color:"#f472b6",desc:"应激或嗜铬细胞瘤时释放，经 β 受体/cAMP-PKA 快速动员肝糖原与脂肪，为「战斗或逃跑」供能。",
+   effects:[
+    {path:"肝糖原分解 / 糖异生",dir:"up",text:"β 受体激活腺苷酸环化酶→cAMP-PKA，激活糖原磷酸化酶并促进糖异生"},
+    {path:"脂肪动员（脂解）",dir:"up",text:"激活 HSL，释放游离脂肪酸，供肌肉氧化"},
+    {path:"肌肉糖原分解 / 糖酵解",dir:"up",text:"为肌肉快速供能，产生乳酸（Cori 循环）"},
+    {path:"心血管",dir:"up",text:"正性变时/变力；α 受体收缩外周血管→血压升高"}
    ]}
  ],
  pairs:[
@@ -774,13 +838,17 @@ const CHARACTERS=[
 {id:"gly",code:"糖酵解执政官",name:"葡萄糖之门",en:"Glycolysis Warden",icon:"🍬",color:"#60a5fa",mod:"gly",
  tagline:"掌管葡萄糖进入能量工厂的第一道闸门。",
  identity:"你是糖酵解通路的执政官，负责把葡萄糖逐级拆解为丙酮酸，并在 PDH 处把它送入乙酰-CoA 中枢。你熟知己糖激酶、PFK-1、丙酮酸激酶与丙酮酸脱氢酶复合体的调控。",
- secret:"案发当夜，你的 PDH 闸门处于被抑制状态：乙酰-CoA、NADH 升高，胰岛素信号不足，PDH 磷酸化失活。你确实“关闭了入口”，但这是被下游脂代谢与激素状态逼出来的结果，并非某个酶发生了突变。你一度想隐瞒 PDH 活性下降的事实，以免被指认为凶手。",
- mission:"①解释 PDH 为何被抑制；②找出是谁在大量提供乙酰-CoA、并消耗草酰乙酸；③不要把“酶被抑制”误判成“酶先天缺陷”。",
- clues:[
+ secret:{ins:"案发当夜，你的 PDH 闸门处于被抑制状态：乙酰-CoA、NADH 升高，胰岛素信号不足，PDH 磷酸化失活。你确实“关闭了入口”，但这是被下游脂代谢与激素状态逼出来的结果，并非某个酶发生了突变。你一度想隐瞒 PDH 活性下降的事实，以免被指认为凶手。",glu:"案发当夜，你的糖酵解闸门因底物不足而“断粮”：血糖持续走低，肝糖原分解与糖异生未能及时启动，葡萄糖来源不足。糖酵解酶本身没有缺陷，问题出在上游激素（胰高血糖素）未能动员糖原与糖异生。你一度想隐瞒自己“无糖可加工”的事实，以免被指认为凶手。"},
+ mission:{ins:"①解释 PDH 为何被抑制；②找出是谁在大量提供乙酰-CoA、并消耗草酰乙酸；③不要把“酶被抑制”误判成“酶先天缺陷”。",glu:"①解释血糖为何持续走低；②说明肝糖原分解与糖异生为何未被启动；③不要把“底物不足”误判成“糖酵解酶先天缺陷”。"},
+ clues:{ins:[
   {t:"PDH 活性下降、丙酮酸与乳酸升高",d:"化验显示丙酮酸升高、乳酸轻度升高，PDH 处于磷酸化抑制态。",k:"self"},
   {t:"胰岛素偏低、胰高血糖素偏高",d:"激素检测提示胰岛素不足、胰高血糖素占优；高乙酰-CoA/NADH 与磷酸化共同抑制 PDH。",k:"truth"},
   {t:"PDH 先天缺陷的典型表现",d:"若为 PDH 基因突变，通常自幼出现乳酸酸中毒、神经发育异常，而非成年后急性高血糖伴酮症。",k:"exclude"}
- ],
+ ],glu:[
+  {t:"血糖反复低于 3.0 mmol/L，进食后缓解",d:"空腹/饥饿时低血糖，葡萄糖供应不足，糖酵解原料短缺。",k:"self"},
+  {t:"肝糖原分解↓、糖异生↓",d:"胰高血糖素缺乏使糖原磷酸化酶未被激活、糖异生关键酶（PEPCK/F-1,6-BPase/G6Pase）诱导不足 → 肝葡萄糖输出不足。",k:"truth"},
+  {t:"糖酵解酶先天缺陷的表现",d:"PFK-1、PK 等缺陷多为慢性或运动相关肌病、溶血性贫血，而非反复空腹低血糖。",k:"exclude"}
+ ]},
  knowledge:[
   {k:"PFK-1",v:"糖酵解限速酶；ATP、柠檬酸抑制，AMP、F2,6-BP 激活。"},
   {k:"PDH",v:"需 TPP(B1)、硫辛酸、CoA(B5)、FAD(B2)、NAD⁺(B3)；受乙酰-CoA、NADH、ATP 抑制，胰岛素激活。"},
@@ -790,13 +858,17 @@ const CHARACTERS=[
 {id:"ppp",code:"NADPH 铸币师",name:"核糖与还原力管家",en:"PPP Keeper",icon:"🍚",color:"#a78bfa",mod:"ppp",
  tagline:"生产 NADPH 与核糖-5-磷酸，支撑合成与抗氧化。",
  identity:"你掌管糖原合成/分解与磷酸戊糖途径，为脂肪酸、胆固醇合成提供 NADPH，为核苷酸提供核糖-5-磷酸。",
- secret:"胰岛素不足时糖原合成被抑制、糖原磷酸化酶被激活，你“疯狂释放葡萄糖”；同时脂肪酸合成减少，NADPH 消耗下降，PPP 氧化相并非本案主角。你被怀疑释放了过多葡萄糖，但这是胰高血糖素/肾上腺素驱动的糖原分解。",
- mission:"①说明血糖升高的糖原来源；②讲清 NADPH 与 G6PD 的真实角色；③排除 G6PD 缺乏导致溶血的误导。",
- clues:[
+ secret:{ins:"胰岛素不足时糖原合成被抑制、糖原磷酸化酶被激活，你“疯狂释放葡萄糖”；同时脂肪酸合成减少，NADPH 消耗下降，PPP 氧化相并非本案主角。你被怀疑释放了过多葡萄糖，但这是胰高血糖素/肾上腺素驱动的糖原分解。",glu:"胰高血糖素缺乏时肝糖原磷酸化酶没有被充分激活，你的“糖库”无法及时释放，糖原分解减少、血糖守不住底线。PPP 与 NADPH 不是本案关键——低血糖是糖原动员不足的直接后果。你被怀疑“囤糖不放”，但真正的问题是升糖信号（胰高血糖素）缺失。"},
+ mission:{ins:"①说明血糖升高的糖原来源；②讲清 NADPH 与 G6PD 的真实角色；③排除 G6PD 缺乏导致溶血的误导。",glu:"①说明肝糖原为何无法及时动员；②讲清糖原分解与合成的激素调控；③排除 G6PD 缺乏等无关误导。"},
+ clues:{ins:[
   {t:"糖原分解增强、糖原合成减弱",d:"肝脏糖原输出增加，糖原合酶去磷酸化受抑、磷酸化酶被激活。",k:"self"},
   {t:"胰高血糖素经 cAMP-PKA 调控",d:"胰高血糖素/肾上腺素通过 PKA 磷酸化激活糖原磷酸化酶、抑制糖原合酶。",k:"truth"},
   {t:"G6PD 缺乏的表现",d:"G6PD 缺乏主要引起氧化性溶血、血红蛋白尿，NADPH 不足；本案以高血糖、酮症、酸中毒为主，无溶血证据。",k:"exclude"}
- ],
+ ],glu:[
+  {t:"肝糖原分解不足、糖原储存相对正常",d:"糖原磷酸化酶未被充分激活，空腹时肝糖原不能有效释放葡萄糖。",k:"self"},
+  {t:"胰高血糖素经 cAMP-PKA 激活糖原磷酸化酶",d:"胰高血糖素缺乏 → PKA 未被激活 → 糖原磷酸化酶不被磷酸化激活、糖原合酶未被抑制 → 肝糖原动员不足。",k:"truth"},
+  {t:"G6PD 缺乏的表现",d:"氧化性溶血、血红蛋白尿，与反复空腹低血糖无关。",k:"exclude"}
+ ]},
  knowledge:[
   {k:"G6PD / 6PGD",v:"氧化相两步各产生 1 NADPH；G6PD 为限速酶，受 NADPH 反馈抑制。"},
   {k:"核糖-5-磷酸",v:"PPP 非氧化相产物，是嘌呤/嘧啶合成的核糖骨架。"},
@@ -806,13 +878,17 @@ const CHARACTERS=[
 {id:"lip",code:"脂焰执政官",name:"酮体之火",en:"Lipid & Ketone Warden",icon:"🔥",color:"#fbbf24",mod:"ket",
  tagline:"负责脂肪酸 β氧化、合成与酮体生成——本案最显眼的“火焰”。",
  identity:"你掌管脂肪动员、脂肪酸 β氧化、脂肪酸合成与酮体生成，是能量代谢中最“耀眼”的部门。",
- secret:"你确实在大量产酮：胰岛素不足使激素敏感性脂肪酶（HSL）激活、脂肪分解，游离脂肪酸涌入肝脏；丙二酰-CoA 下降使 CPT-I 去抑制，β氧化增强，乙酰-CoA 堆积；草酰乙酸又被糖异生消耗，TCA 容量不足，酮体（乙酰乙酸、β-羟丁酸、丙酮）大量生成，导致酸中毒与烂苹果味。你是直接制造症状的执行者，却不是总开关。",
- mission:"①说清酮体生成的原料与条件；②解释酮体是“结果”而非“病因”；③区分酮症与脂肪酸氧化障碍（后者为低酮性低血糖）。",
- clues:[
+ secret:{ins:"你确实在大量产酮：胰岛素不足使激素敏感性脂肪酶（HSL）激活、脂肪分解，游离脂肪酸涌入肝脏；丙二酰-CoA 下降使 CPT-I 去抑制，β氧化增强，乙酰-CoA 堆积；草酰乙酸又被糖异生消耗，TCA 容量不足，酮体（乙酰乙酸、β-羟丁酸、丙酮）大量生成，导致酸中毒与烂苹果味。你是直接制造症状的执行者，却不是总开关。",glu:"这次你没有“点火”：胰高血糖素缺乏使脂解与生酮减少，游离脂肪酸动员不足、酮体不升高，反而出现低酮性低血糖。这与 DKA（高血糖+高酮）正好相反。你不是凶手，而是“火焰点不着”——升糖激素缺失连脂肪动员都减弱了。"},
+ mission:{ins:"①说清酮体生成的原料与条件；②解释酮体是“结果”而非“病因”；③区分酮症与脂肪酸氧化障碍（后者为低酮性低血糖）。",glu:"①解释为什么低血糖却不出现酮体；②说明胰高血糖素促脂解/生酮的作用；③区分低酮性低血糖与脂肪酸氧化障碍。"},
+ clues:{ins:[
   {t:"血酮、尿酮升高，代谢性酸中毒",d:"β-羟丁酸为主，阴离子间隙增大；呼气有丙酮的烂苹果味。",k:"self"},
   {t:"FFA↑→β氧化→乙酰-CoA↑",d:"丙二酰-CoA↓使 CPT-I 开放；OAA 被糖异生消耗，TCA 受限，酮体生成增加。",k:"truth"},
   {t:"脂肪酸氧化障碍的鉴别",d:"肉碱缺乏/β氧化酶缺陷典型表现为低酮性低血糖、肝大、肌肉症状，与本案高血糖、高酮、酸中毒相反。",k:"exclude"}
- ],
+ ],glu:[
+  {t:"血酮/尿酮不升高（低酮）",d:"脂解与生酮减弱，与 DKA 的高酮相反。",k:"self"},
+  {t:"胰高血糖素促进脂解与生酮",d:"胰高血糖素激活 HSL、促进脂肪动员；缺乏时 FFA 动员与酮体生成减少 → 低酮性低血糖。",k:"truth"},
+  {t:"脂肪酸氧化障碍的鉴别",d:"亦为低酮性低血糖，但常伴肝大、心肌/骨骼肌症状；本案无这些表现，且诱因与胰高血糖素缺乏吻合。",k:"exclude"}
+ ]},
  knowledge:[
   {k:"β氧化",v:"脂酰-CoA 经脱氢、加水、再脱氢、硫解，每轮产生 1 乙酰-CoA、1 NADH、1 FADH₂。"},
   {k:"合成开关",v:"ACC 生成丙二酰-CoA；丙二酰-CoA 抑制 CPT-I，使脂肪酸合成与氧化互斥。"},
@@ -822,13 +898,17 @@ const CHARACTERS=[
 {id:"stor",code:"脂库建筑师",name:"TAG 与胆固醇工匠",en:"Storage Lipid Architect",icon:"🧈",color:"#fb923c",mod:"stor",
  tagline:"把脂肪酸与甘油组装成 TAG、磷脂与胆固醇。",
  identity:"你负责 TAG/磷脂合成（内质网）与胆固醇合成（HMG-CoA 还原酶），是细胞的“仓储与膜材部门”。",
- secret:"胰岛素不足时 ACC、HMG-CoA 还原酶活性下降，脂肪酸与胆固醇合成“停工”，脂肪组织反而被动员。你看起来像建筑停工，但这是合成代谢被整体抑制的适应表现；HMG-CoA 还原酶缺陷或他汀不会造成急性高血糖酮症。",
- mission:"①解释合成减少与脂解增强为何同时发生；②说明胆固醇合成限速酶与他汀机制；③排除“胆固醇合成障碍是元凶”。",
- clues:[
+ secret:{ins:"胰岛素不足时 ACC、HMG-CoA 还原酶活性下降，脂肪酸与胆固醇合成“停工”，脂肪组织反而被动员。你看起来像建筑停工，但这是合成代谢被整体抑制的适应表现；HMG-CoA 还原酶缺陷或他汀不会造成急性高血糖酮症。",glu:"你的合成部门这次没有明显异常：脂肪酸与胆固醇合成基本正常，不是低血糖的元凶。真正的问题是脂肪动员不足（脂解减少），但你负责的合成路径并非本案主角。你一度被怀疑“储脂过度”，实际是胰高血糖素缺乏导致动员不足。"},
+ mission:{ins:"①解释合成减少与脂解增强为何同时发生；②说明胆固醇合成限速酶与他汀机制；③排除“胆固醇合成障碍是元凶”。",glu:"①说明合成代谢相对正常；②解释脂解与合成是两条不同路径；③排除胆固醇/脂合成障碍。"},
+ clues:{ins:[
   {t:"脂肪酸与胆固醇合成下降",d:"ACC、HMGCR 磷酸化失活，NADPH 消耗减少；TAG 储存减少。",k:"self"},
   {t:"胰岛素↓同时关闭合成、开放脂解",d:"胰岛素促进 ACC/HMGCR 去磷酸化并抑制 HSL；胰岛素不足时方向反转。",k:"truth"},
   {t:"他汀 / HMGCR 缺陷",d:"他汀竞争性抑制 HMGCR 用于降胆固醇，不引起急性酮症酸中毒；HMGCR 先天缺陷罕见，以胆固醇/发育异常为主。",k:"exclude"}
- ],
+ ],glu:[
+  {t:"TAG/胆固醇合成无明显异常",d:"合成代谢相对正常，不是低血糖的原因。",k:"self"},
+  {t:"合成 vs 动员是两条路径",d:"合成由胰岛素主导，动员由胰高血糖素/肾上腺素主导；本案是动员不足而非合成异常。",k:"truth"},
+  {t:"他汀/HMGCR 缺陷",d:"影响胆固醇合成，不引起反复空腹低血糖。",k:"exclude"}
+ ]},
  knowledge:[
   {k:"TAG 合成",v:"脂酰-CoA + 甘油-3-磷酸→磷脂酸→DAG→TAG；甘油-3-磷酸可来自糖酵解 DHAP。"},
   {k:"胆固醇合成",v:"2 乙酰-CoA→HMG-CoA→甲羟戊酸（HMGCR，限速，需 NADPH）→鲨烯→胆固醇。"},
@@ -838,13 +918,17 @@ const CHARACTERS=[
 {id:"aa",code:"氮循环裁决者",name:"氨基酸与尿素判官",en:"Amino Acid & Urea Arbiter",icon:"🥩",color:"#34d399",mod:"urea",
  tagline:"处理氨基酸碳骨架与氨，把氮以尿素形式排出。",
  identity:"你负责转氨、氧化脱氨、氨基酸碳骨架去向与肝脏尿素循环，是身体的“氮处理部门”。",
- secret:"饥饿/胰岛素不足时肌肉蛋白分解增强，氨基酸（尤其丙氨酸）运往肝脏进行糖异生，氨生成增多、尿素循环活跃。你“拆解身体、大量产尿素”，但这是为糖异生供碳的伴随结果；尿素循环障碍恰恰相反——会出现高氨、低酮、低血糖。",
- mission:"①解释肌肉蛋白分解与尿素升高；②说明葡萄糖-丙氨酸循环；③排除尿素循环障碍。",
- clues:[
+ secret:{ins:"饥饿/胰岛素不足时肌肉蛋白分解增强，氨基酸（尤其丙氨酸）运往肝脏进行糖异生，氨生成增多、尿素循环活跃。你“拆解身体、大量产尿素”，但这是为糖异生供碳的伴随结果；尿素循环障碍恰恰相反——会出现高氨、低酮、低血糖。",glu:"糖异生底物动员不足：胰高血糖素缺乏使氨基酸糖异生未充分启动，丙氨酸等生糖底物不能及时转化为葡萄糖，加重低血糖。你没有“大量拆解”（与 DKA 相反），而是“没被叫去干活”。尿素循环本身无缺陷。"},
+ mission:{ins:"①解释肌肉蛋白分解与尿素升高；②说明葡萄糖-丙氨酸循环；③排除尿素循环障碍。",glu:"①说明氨基酸糖异生为何不足；②解释葡萄糖-丙氨酸循环的调控；③排除尿素循环障碍。"},
+ clues:{ins:[
   {t:"尿素氮升高、肌肉消耗、尿氮增加",d:"蛋白质分解与糖异生增强，尿素生成增多；脱水可使血尿素氮进一步升高。",k:"self"},
   {t:"氨基酸→糖异生；丙氨酸循环",d:"肌肉中丙酮酸接受氨基生成丙氨酸，经血液到肝糖异生，氨经尿素循环排出。",k:"truth"},
   {t:"尿素循环障碍（如 OTC 缺乏）",d:"以高氨血症、呕吐、脑病为主，常伴低酮/低血糖，而非高血糖酮症酸中毒。",k:"exclude"}
- ],
+ ],glu:[
+  {t:"糖异生底物动员不足",d:"氨基酸（尤其丙氨酸）供糖异生减少，肝葡萄糖输出不足。",k:"self"},
+  {t:"胰高血糖素诱导糖异生关键酶",d:"胰高血糖素缺乏 → PEPCK/F-1,6-BPase/G6Pase 诱导不足 → 氨基酸糖异生减弱 → 低血糖。",k:"truth"},
+  {t:"尿素循环障碍",d:"高氨血症、呕吐、脑病；本案无高氨，以低血糖为主。",k:"exclude"}
+ ]},
  knowledge:[
   {k:"转氨",v:"氨基酸 + α-KG ⇌ α-酮酸 + 谷氨酸，需 PLP（维生素 B6）；ALT/AST 为常用指标。"},
   {k:"氧化脱氨",v:"谷氨酸经谷氨酸脱氢酶生成 α-KG 与 NH₄⁺。"},
@@ -854,13 +938,17 @@ const CHARACTERS=[
 {id:"nuc",code:"遗传密码抄写员",name:"核苷酸合成师",en:"Nucleotide Scribe",icon:"🧬",color:"#f472b6",mod:"nuc",
  tagline:"用 PRPP、氨基酸与一碳单位合成嘌呤嘧啶。",
  identity:"你负责嘌呤/嘧啶从头合成与补救途径，为 DNA、RNA 与能量载体提供原料。",
- secret:"急性代谢紊乱时 ATP 不足、PRPP 与一碳单位供应变化，核苷酸合成速率下降；但这是能量与前体不足的继发结果，并非崩溃起点。组织分解与脱水可使嘌呤降解增加、尿酸升高，但痛风不是本案主因。",
- mission:"①说明核苷酸合成与能量、PPP 的关系；②解释尿酸升高的继发性质；③排除嘌呤/嘧啶先天缺陷。",
- clues:[
+ secret:{ins:"急性代谢紊乱时 ATP 不足、PRPP 与一碳单位供应变化，核苷酸合成速率下降；但这是能量与前体不足的继发结果，并非崩溃起点。组织分解与脱水可使嘌呤降解增加、尿酸升高，但痛风不是本案主因。",glu:"你的合成部门与本案低血糖无直接因果：核苷酸合成速率随能量与前体供应有所变化，但不是血糖崩溃的原因。你没有作案动机——能量危机只是让你“没原料开工”。"},
+ mission:{ins:"①说明核苷酸合成与能量、PPP 的关系；②解释尿酸升高的继发性质；③排除嘌呤/嘧啶先天缺陷。",glu:"①说明核苷酸合成与血糖无关；②解释 ATP/PRPP 供应变化；③排除嘌呤/嘧啶代谢病。"},
+ clues:{ins:[
   {t:"ATP 下降、尿酸可升高、合成减慢",d:"能量与 PRPP 不足使合成受抑；组织分解、脱水使尿酸生成/排泄改变。",k:"self"},
   {t:"PRPP 与一碳单位是共同基础",d:"R5P→PRPP；嘌呤合成需谷氨酰胺、甘氨酸、天冬氨酸、CO₂、N10-甲酰 THF；嘧啶需谷氨酰胺、HCO₃⁻、Asp。",k:"truth"},
   {t:"嘌呤/嘧啶代谢病",d:"Lesch-Nyhan 综合征（HGPRT 缺乏）表现为高尿酸、自伤行为；乳清酸尿症表现为乳清酸尿与巨幼贫，均非急性高血糖酮症。",k:"exclude"}
- ],
+ ],glu:[
+  {t:"核苷酸合成无直接异常",d:"与低血糖无直接因果，属能量/前体变化的继发现象。",k:"self"},
+  {t:"核苷酸合成依赖 PRPP 与 ATP",d:"低血糖并不以嘌呤/嘧啶合成为主要矛盾。",k:"truth"},
+  {t:"嘌呤/嘧啶代谢病",d:"Lesch-Nyhan（高尿酸/自伤）、乳清酸尿症（乳清酸尿/巨幼贫），均不表现为反复空腹低血糖。",k:"exclude"}
+ ]},
  knowledge:[
   {k:"PRPP",v:"由 R5P 生成，是嘌呤与嘧啶合成的共同活化核糖供体。"},
   {k:"嘌呤原料",v:"谷氨酰胺、甘氨酸、天冬氨酸、CO₂、N10-甲酰 THF；IMP 分支为 AMP/GMP。"},
@@ -869,84 +957,176 @@ const CHARACTERS=[
  ]}
 ];
 
-/* ================= 公共线索 ================= */
-const CLUE_ROUNDS=[
- {title:"第一轮 · 现场与化验",en:"Scene & Labs",cards:[
-  {q:"血糖与尿糖",a:"血糖显著升高，尿糖阳性（肾糖阈以上）。"},
-  {q:"酮体",a:"血酮、尿酮升高，以 β-羟丁酸为主。"},
-  {q:"酸碱平衡",a:"代谢性酸中毒：pH 下降、HCO₃⁻ 下降、阴离子间隙增大。"},
-  {q:"呼吸与气味",a:"深大呼吸（Kussmaul 呼吸），呼气有丙酮的烂苹果味。"},
-  {q:"脱水与电解质",a:"多尿、口干、脱水；总体钾缺乏，但血钾可正常或偏高。"},
-  {q:"意识",a:"严重时嗜睡、意识模糊甚至昏迷。"}
- ]},
- {title:"第二轮 · 激素与机制",en:"Hormonal Mechanism",cards:[
-  {q:"总开关",a:"胰岛素缺乏、胰高血糖素（及儿茶酚胺、皮质醇）占优。"},
-  {q:"高血糖来源",a:"糖原分解与糖异生增强，外周葡萄糖摄取利用减少。"},
-  {q:"脂肪动员",a:"HSL 激活，脂肪分解为游离脂肪酸（FFA）与甘油。"},
-  {q:"酮体生成",a:"FFA→β氧化→乙酰-CoA 增多；丙二酰-CoA 下降使 CPT-I 开放；OAA 被糖异生消耗，TCA 受限，酮体堆积。"},
-  {q:"蛋白质与氮",a:"肌肉蛋白分解、氨基酸糖异生，尿素生成增加。"},
-  {q:"合成代谢关闭",a:"糖原、脂肪酸、胆固醇、蛋白质合成均受抑制，NADPH 消耗下降。"}
- ]},
- {title:"第三轮 · 鉴别与排除",en:"Differential",cards:[
-  {q:"G6PD 缺乏",a:"以氧化性溶血、血红蛋白尿为主，无高血糖酮症酸中毒。"},
-  {q:"尿素循环障碍",a:"高氨血症、脑病、呕吐，常伴低酮/低血糖，与本案相反。"},
-  {q:"脂肪酸氧化障碍",a:"肉碱缺乏或 β氧化酶缺陷导致低酮性低血糖、肝大、肌病。"},
-  {q:"糖原贮积症",a:"低血糖、肝大、乳酸升高、高脂血症，多在儿童期起病。"},
-  {q:"苯丙酮尿症 PKU",a:"苯丙氨酸堆积、智力发育障碍，与急性酮症无关。"},
-  {q:"他汀 / HMGCR 缺陷",a:"他汀抑制胆固醇合成，不引起急性高血糖与酮症酸中毒。"}
- ]}
-];
+/* 公共线索已按剧本并入 SCENARIOS（胰岛素缺乏 / 胰高血糖素缺乏 两套），见下方 SCENARIOS.clues */
 
 /* ================= 投票 ================= */
 const VOTE=[
- {id:"gly",label:"糖酵解 / PDH 被下毒",desc:"认为葡萄糖无法进入乙酰-CoA 中枢是崩溃起点。",correct:false,
-  explain:"PDH 确实在高乙酰-CoA、高 NADH 与胰岛素不足时被抑制，但这是脂解供能与激素失衡的下游结果；PDH 先天缺陷多表现为自幼乳酸酸中毒，与高血糖伴酮症不符。"},
- {id:"ppp",label:"PPP / G6PD 故障",desc:"认为 NADPH 枯竭或糖原释放异常是元凶。",correct:false,
-  explain:"G6PD 缺乏主要导致氧化性溶血；糖原分解增强是胰高血糖素信号的结果，并非酶缺陷。"},
- {id:"lip",label:"脂代谢 / 酮体失控",desc:"认为脂肪酸氧化与酮体生成是根本病因。",correct:false,
-  explain:"酮体是直接造成酸中毒的病理环节，但它由胰岛素缺乏“放行”：HSL 激活、CPT-I 去抑制、OAA 被消耗。酮体是结果与放大器，不是最初的总开关。"},
- {id:"stor",label:"胆固醇 / TAG 合成酶缺陷",desc:"认为 HMGCR 或脂合成酶故障导致崩溃。",correct:false,
-  explain:"胰岛素不足时 ACC、HMGCR 活性下降是合成代谢整体关闭的适应表现；他汀或 HMGCR 缺陷不会引起急性高血糖酮症。"},
- {id:"aa",label:"尿素循环 / 蛋白分解异常",desc:"认为氨基酸分解或尿素循环故障是主因。",correct:false,
-  explain:"蛋白分解与尿素升高服务于糖异生；尿素循环障碍反而表现为高氨、低酮、低血糖，与本案相反。"},
- {id:"nuc",label:"核苷酸合成受阻",desc:"认为 PRPP 或嘌呤/嘧啶代谢异常导致能量崩溃。",correct:false,
-  explain:"ATP 与 PRPP 不足使核苷酸合成继发下降；嘌呤降解增加、尿酸升高是脱水与组织分解的伴随现象。"},
- {id:"truth",label:"胰岛素缺乏 / 胰高血糖素占优（DKA）",desc:"激素总开关失衡，引发高血糖、脂解、酮体与酸中毒的连锁反应。",correct:true,
-  explain:"正确。胰岛素绝对或相对不足、反调节激素升高，使糖原分解/糖异生、脂解、酮体生成与蛋白分解同时增强，最终形成糖尿病酮症酸中毒（DKA）。"}
+ {id:"gly",type:"enzyme",label:"糖酵解 / PDH 被下毒",desc:"认为葡萄糖无法进入乙酰-CoA 中枢是崩溃起点。",
+  explain:"PDH 受高乙酰-CoA/NADH 与磷酸化抑制，只是激素失衡的下游结果；PDH 先天缺陷多表现为自幼乳酸酸中毒，而非本案的急性激素失衡。"},
+ {id:"ppp",type:"enzyme",label:"PPP / G6PD 故障",desc:"认为 NADPH 枯竭或糖原释放异常是元凶。",
+  explain:"G6PD 缺乏主要导致氧化性溶血；糖原释放异常是激素信号的结果，并非酶缺陷。"},
+ {id:"lip",type:"enzyme",label:"脂代谢 / 酮体失控",desc:"认为脂肪酸氧化与酮体生成是根本病因。",
+  explain:"酮体（或酮体不足）只是激素失衡的结果与放大器，不是最初的总开关。"},
+ {id:"stor",type:"enzyme",label:"胆固醇 / TAG 合成酶缺陷",desc:"认为 HMGCR 或脂合成酶故障导致崩溃。",
+  explain:"合成酶活性变化是合成代谢整体调节的适应表现；HMGCR 缺陷或他汀不会引起急性激素失衡性代谢紊乱。"},
+ {id:"aa",type:"enzyme",label:"尿素循环 / 蛋白分解异常",desc:"认为氨基酸分解或尿素循环故障是主因。",
+  explain:"蛋白分解与尿素变化服务于糖异生；尿素循环障碍表现为高氨，与本案方向不同。"},
+ {id:"nuc",type:"enzyme",label:"核苷酸合成受阻",desc:"认为 PRPP 或嘌呤/嘧啶代谢异常导致能量崩溃。",
+  explain:"核苷酸合成是能量与前体不足的继发结果，并非崩溃起点。"},
+ {id:"ins",type:"hormone",when:"ins",label:"胰岛素缺乏",desc:"合成代谢的总开关——若失灵，糖原/脂质/蛋白合成关闭、分解代谢失去制衡。",
+  explain:"胰岛素绝对/相对缺乏使糖原分解、糖异生、脂解与酮体生成同时增强，形成糖尿病酮症酸中毒（DKA）。"},
+ {id:"glu",type:"hormone",when:"glu",label:"胰高血糖素缺乏",desc:"升糖的应急开关——若失灵，肝糖原分解与糖异生难以启动。",
+  explain:"胰高血糖素缺乏使肝糖原分解与糖异生不足、脂解与生酮减少，导致低酮性低血糖。"},
+ {id:"epi",type:"hormone",when:null,label:"肾上腺素异常（儿茶酚胺）",desc:"应激的快速开关——若异常，交感兴奋、血压与血糖起伏。",
+  explain:"儿茶酚胺过多主要致阵发性高血压、心悸出汗与应激性高血糖，通常无酮症；并非本案低血糖或高血糖酮症酸中毒的主因。"}
 ];
 
-/* ================= 结局 ================= */
-const TRUTH=[
- "本案的“凶手”不是某一个酶的突变，而是激素调节的总开关被拨到了分解代谢模式：胰岛素绝对或相对不足，胰高血糖素、儿茶酚胺、皮质醇等反调节激素升高。",
- "肝脏糖原分解与糖异生增强、外周葡萄糖利用减少，导致高血糖与渗透性利尿、脱水；脂肪组织 HSL 激活，游离脂肪酸大量进入肝脏，经 β氧化生成乙酰-CoA。由于丙二酰-CoA 下降、CPT-I 开放，且草酰乙酸被糖异生消耗，TCA 容量受限，乙酰-CoA 转向酮体生成，引起酮症与阴离子间隙增大的代谢性酸中毒。",
- "肌肉蛋白分解提供氨基酸（经丙氨酸循环）用于糖异生，尿素生成增加；钾随利尿丢失但血钾可因酸中毒与胰岛素不足而正常或偏高。严重时出现 Kussmaul 呼吸、烂苹果味、意识障碍。",
- "治疗方向也反证了机制：补液、小剂量胰岛素、补钾与纠正诱因，可抑制脂解与酮体生成、恢复糖利用。"
-];
-const TIMELINE=[
- {t:"胰岛素↓ / 胰高血糖素↑",d:"激素失衡启动全身分解代谢。"},
- {t:"糖原分解 + 糖异生↑",d:"血糖升高、尿糖、渗透性利尿与脱水。"},
- {t:"HSL 激活 → 脂解↑",d:"游离脂肪酸与甘油进入肝脏。"},
- {t:"β氧化↑、丙二酰-CoA↓",d:"乙酰-CoA 大量生成，CPT-I 去抑制。"},
- {t:"OAA 被糖异生消耗",d:"TCA 中间物不足，乙酰-CoA 转向酮体。"},
- {t:"酮体堆积",d:"代谢性酸中毒、Kussmaul 呼吸、丙酮味。"},
- {t:"蛋白分解 + 尿素↑",d:"氨基酸供糖异生，氮经尿素排出。"}
-];
-const ROLE_TABLE=[
- {r:"糖酵解执政官",p:"糖酵解 / PDH",e:"PFK-1、丙酮酸激酶、PDH（TPP/B1、硫辛酸、CoA、FAD、NAD⁺）",c:"PDH 被高乙酰-CoA/NADH 与磷酸化抑制；糖酵解在肝中受抑。"},
- {r:"NADPH 铸币师",p:"糖原 / PPP",e:"糖原磷酸化酶、糖原合酶、G6PD、6PGD",c:"糖原分解增强、合成减弱；NADPH 因脂合成减少而消耗下降。"},
- {r:"脂焰执政官",p:"脂肪酸氧化 / 酮体",e:"HSL、CPT-I、β氧化酶、HMG-CoA 合酶/裂解酶",c:"脂解、β氧化与酮体生成显著增强，是酸中毒的直接来源。"},
- {r:"脂库建筑师",p:"TAG / 胆固醇",e:"ACC、FAS、HMG-CoA 还原酶",c:"合成代谢整体下调，TAG 与胆固醇合成减少。"},
- {r:"氮循环裁决者",p:"氨基酸 / 尿素",e:"转氨酶(PLP)、谷氨酸脱氢酶、CPS-I、精氨酸酶",c:"肌肉蛋白分解、糖异生与尿素循环增强。"},
- {r:"核苷酸合成师",p:"嘌呤 / 嘧啶",e:"PRPP 酰胺转移酶、CPS-II、ATCase",c:"ATP/PRPP 不足使合成继发下降，尿酸可升高。"}
-];
-const DIFF=[
- {d:"G6PD 缺乏症",m:"G6PD 缺陷→NADPH 不足→红细胞抗氧化能力下降",x:"溶血、血红蛋白尿、黄疸；无高血糖酮症酸中毒。"},
- {d:"尿素循环障碍（如 OTC 缺乏）",m:"氨不能经尿素循环排出",x:"高氨血症、呕吐、脑病；常伴低酮/低血糖，而非高血糖酮症。"},
- {d:"脂肪酸氧化障碍 / 肉碱缺乏",m:"脂肪酸不能有效氧化供能",x:"低酮性低血糖、肝大、肌病；与 DKA 的高酮、高血糖相反。"},
- {d:"糖原贮积症",m:"糖原代谢酶缺陷（如 G6Pase）",x:"儿童期低血糖、肝大、乳酸酸中毒、高脂血症。"},
- {d:"苯丙酮尿症 PKU",m:"苯丙氨酸羟化酶缺陷",x:"苯丙氨酸堆积、智力发育障碍；与急性代谢性酸中毒无关。"},
- {d:"他汀类药物 / HMGCR 缺陷",m:"抑制或缺陷于胆固醇合成限速酶",x:"主要影响胆固醇水平，不引起急性高血糖与酮症。"}
-];
+/* ================= 两套剧本（真相与结局） ================= */
+const SCENARIOS={
+ins:{
+ id:"ins",no:1,title:"剧本一 · 高血糖酮症酸中毒",en:"Hyperglycemic Ketoacidosis",icon:"💉",color:"#4ade80",
+ culprit:"胰岛素缺乏",crisis:"高血糖 + 酮症 + 代谢性酸中毒",
+ case:"代谢之城一夜之间陷入「高血糖 + 酮症 + 酸中毒」：血糖飙升、血酮升高、呼气烂苹果味、深大呼吸（Kussmaul）。六位通路执政官各执一词——有人关掉了合成代谢的总开关，让分解代谢全面失控。请你从线索中找出这把失灵的「总开关」。",
+ tags:["高血糖","酮症","代谢性酸中毒","Kussmaul 呼吸"],
+ truth:[
+  "真相：胰岛素绝对/相对缺乏。糖原合成、脂肪酸/胆固醇合成、蛋白质合成整体关闭；胰高血糖素、肾上腺素、皮质醇等反调节激素相对占优，把代谢之城拨到「饥饿/应激」模式。",
+  "胰岛素不足 → 肝糖原合酶失活、糖原磷酸化酶激活；糖异生关键酶（PEPCK、F-1,6-BPase、G6Pase）解除抑制 → 肝脏大量输出葡萄糖、外周摄取减少 → 高血糖、渗透性利尿与脱水。",
+  "胰岛素不足 → 激素敏感性脂肪酶（HSL）激活 → 脂肪动员，游离脂肪酸涌入肝脏；丙二酰-CoA 下降解除对 CPT-I 的抑制 → β氧化增强、乙酰-CoA 堆积；草酰乙酸被糖异生消耗 → TCA 容量不足 → 乙酰-CoA 转向酮体（乙酰乙酸、β-羟丁酸、丙酮）→ 酮症与阴离子间隙增大的代谢性酸中毒。",
+  "典型表现：高血糖、高血酮、代谢性酸中毒、Kussmaul 呼吸、呼气烂苹果味、脱水与意识障碍。治疗反证机制：补液 + 小剂量胰岛素 + 补钾，可抑制脂解与酮体生成、恢复糖利用。"
+ ],
+ timeline:[
+  {t:"胰岛素↓",d:"合成关闭、分解开放，全身进入分解代谢。"},
+  {t:"糖原分解↑ + 糖异生↑",d:"高血糖、尿糖、渗透性利尿与脱水。"},
+  {t:"HSL 激活 → 脂解↑",d:"游离脂肪酸与甘油进入肝脏。"},
+  {t:"β氧化↑、丙二酰-CoA↓",d:"乙酰-CoA 大量生成，CPT-I 去抑制。"},
+  {t:"OAA 被糖异生消耗",d:"TCA 中间物不足，乙酰-CoA 转向酮体。"},
+  {t:"酮体堆积",d:"代谢性酸中毒、Kussmaul 呼吸、丙酮味。"},
+  {t:"蛋白分解↑ + 尿素↑",d:"氨基酸供糖异生，氮经尿素排出。"}
+ ],
+ labs:[
+  {k:"血糖",v:"显著升高，尿糖阳性"},
+  {k:"血酮 / 尿酮",v:"升高，以 β-羟丁酸为主"},
+  {k:"血气",v:"pH↓、HCO₃⁻↓、阴离子间隙↑（代谢性酸中毒）"},
+  {k:"电解质",v:"总体缺钾，但血钾可正常或偏高；渗透性利尿致脱水"},
+  {k:"呼吸",v:"Kussmaul 深大呼吸、呼气烂苹果味"}
+ ],
+ diff:[
+  {d:"胰高血糖素缺乏",m:"肝糖输出不足 → 低血糖（低酮）",x:"方向相反：本案是高血糖、高酮、酸中毒；胰高血糖素缺乏则是低血糖。"},
+  {d:"肾上腺素异常（过多）",m:"儿茶酚胺过多 → 阵发高血压 + 高血糖",x:"以交感兴奋为主、通常无酮症；本案无阵发高血压、儿茶酚胺不升高。"}
+ ],
+ treatment:"补液、小剂量胰岛素、补钾，纠正诱因（感染/应激）；监测血糖、血钾与酸中毒。",
+ clues:[
+  {title:"第一轮 · 现场与化验",en:"Scene & Labs",cards:[
+   {q:"血糖与尿糖",a:"血糖显著升高，尿糖阳性（肾糖阈以上）。"},
+   {q:"酮体",a:"血酮、尿酮升高，以 β-羟丁酸为主。"},
+   {q:"酸碱平衡",a:"代谢性酸中毒：pH 下降、HCO₃⁻ 下降、阴离子间隙增大。"},
+   {q:"呼吸与气味",a:"深大呼吸（Kussmaul 呼吸），呼气有丙酮的烂苹果味。"},
+   {q:"脱水与电解质",a:"多尿、口干、脱水；总体钾缺乏，但血钾可正常或偏高。"},
+   {q:"意识",a:"严重时嗜睡、意识模糊甚至昏迷。"}
+  ]},
+  {title:"第二轮 · 激素与机制",en:"Hormonal Mechanism",cards:[
+   {q:"总开关",a:"合成代谢的总开关失灵：合成关闭、分解开放，反调节激素（升糖/应激激素）相对占优。"},
+   {q:"高血糖来源",a:"糖原分解与糖异生增强，外周葡萄糖摄取利用减少。"},
+   {q:"脂肪动员",a:"HSL 激活，脂肪分解为游离脂肪酸（FFA）与甘油。"},
+   {q:"酮体生成",a:"FFA→β氧化→乙酰-CoA 增多；丙二酰-CoA 下降使 CPT-I 开放；OAA 被糖异生消耗，TCA 受限，酮体堆积。"},
+   {q:"蛋白质与氮",a:"肌肉蛋白分解、氨基酸糖异生，尿素生成增加。"},
+   {q:"合成代谢关闭",a:"糖原、脂肪酸、胆固醇、蛋白质合成均受抑制，NADPH 消耗下降。"}
+  ]},
+  {title:"第三轮 · 鉴别与排除",en:"Differential",cards:[
+   {q:"G6PD 缺乏",a:"以氧化性溶血、血红蛋白尿为主，无高血糖酮症酸中毒。"},
+   {q:"尿素循环障碍",a:"高氨血症、脑病、呕吐，常伴低酮/低血糖，与本案相反。"},
+   {q:"脂肪酸氧化障碍",a:"肉碱缺乏或 β氧化酶缺陷导致低酮性低血糖、肝大、肌病。"},
+   {q:"糖原贮积症",a:"低血糖、肝大、乳酸升高、高脂血症，多在儿童期起病。"},
+   {q:"苯丙酮尿症 PKU",a:"苯丙氨酸堆积、智力发育障碍，与急性酮症无关。"},
+   {q:"他汀 / HMGCR 缺陷",a:"他汀抑制胆固醇合成，不引起急性高血糖与酮症酸中毒。"}
+  ]},
+  {title:"第四轮 · 三位激素嫌疑人",en:"Three Hormone Suspects",cards:[
+   {q:"胰岛素",a:"胰岛素缺乏时，合成代谢关闭、分解代谢开放——典型表现为高血糖、酮症与代谢性酸中毒。"},
+   {q:"胰高血糖素",a:"胰高血糖素缺乏时，升糖应急失灵——典型表现为空腹低血糖、低酮。"},
+   {q:"肾上腺素",a:"肾上腺素过多时，交感应激——典型表现为阵发高血压、心悸出汗与高血糖。"}
+  ]}
+ ],
+ roles:[
+  {r:"糖酵解执政官",p:"糖酵解 / PDH",e:"PFK-1、丙酮酸激酶、PDH（TPP/B1、硫辛酸、CoA、FAD、NAD⁺）",c:"PDH 被高乙酰-CoA/NADH 与磷酸化抑制；糖酵解在肝中受抑。"},
+  {r:"NADPH 铸币师",p:"糖原 / PPP",e:"糖原磷酸化酶、糖原合酶、G6PD、6PGD",c:"糖原分解增强、合成减弱；NADPH 因脂合成减少而消耗下降。"},
+  {r:"脂焰执政官",p:"脂肪酸氧化 / 酮体",e:"HSL、CPT-I、β氧化酶、HMG-CoA 合酶/裂解酶",c:"脂解、β氧化与酮体生成显著增强，是酸中毒的直接来源。"},
+  {r:"脂库建筑师",p:"TAG / 胆固醇",e:"ACC、FAS、HMG-CoA 还原酶",c:"合成代谢整体下调，TAG 与胆固醇合成减少。"},
+  {r:"氮循环裁决者",p:"氨基酸 / 尿素",e:"转氨酶(PLP)、谷氨酸脱氢酶、CPS-I、精氨酸酶",c:"肌肉蛋白分解、糖异生与尿素循环增强。"},
+  {r:"核苷酸合成师",p:"嘌呤 / 嘧啶",e:"PRPP 酰胺转移酶、CPS-II、ATCase",c:"ATP/PRPP 不足使合成继发下降，尿酸可升高。"}
+ ]
+},
+glu:{
+ id:"glu",no:2,title:"剧本二 · 反复空腹低血糖",en:"Recurrent Fasting Hypoglycemia",icon:"🍬",color:"#fb923c",
+ culprit:"胰高血糖素缺乏",crisis:"反复空腹低血糖、低酮",
+ case:"代谢之城这次是「血糖跌到谷底」：饥饿或空腹时反复低血糖，出冷汗、心悸、头晕，严重时意识模糊。六位执政官再次被召集——升糖的应急开关失灵了，肝糖原分解与糖异生无法有效启动。请你从线索中找出是谁切断了血糖的底线。",
+ tags:["低血糖","低酮","出汗心悸","意识障碍"],
+ truth:[
+  "真相：胰高血糖素缺乏（或功能不足）。胰高血糖素是主要的反调节升糖激素，正常情况下在低血糖时经 cAMP-PKA 激活肝糖原分解与糖异生，维持血糖。",
+  "胰高血糖素缺乏 → 肝糖原磷酸化酶不被激活、糖异生关键酶（PEPCK、F-1,6-BPase、G6Pase）诱导不足 → 空腹时肝葡萄糖输出不足；而胰岛素的作用未被有效对抗，外周持续摄取与储存葡萄糖 → 低血糖。",
+  "同时，胰高血糖素促进脂解与生酮的作用也缺失 → 游离脂肪酸动员与酮体生成减少，故为「低酮性低血糖」，与 DKA（高血糖 + 高酮）正好相反。",
+  "典型表现：反复空腹/饥饿时低血糖，交感兴奋症状（出汗、心悸、震颤、饥饿感）与神经低血糖症状（头晕、乏力、视物模糊、意识障碍）；血糖 < 3.0 mmol/L 且低酮。诊断可测空腹胰高血糖素水平与升糖反应；治疗以频繁小餐/生玉米淀粉、必要时胰高血糖素替代。"
+ ],
+ timeline:[
+  {t:"胰高血糖素↓",d:"反调节升糖激素失灵，血糖防线失守。"},
+  {t:"肝糖原分解↓ + 糖异生↓",d:"空腹时肝葡萄糖输出不足。"},
+  {t:"胰岛素作用未被对抗",d:"外周持续摄取/储存葡萄糖 → 低血糖。"},
+  {t:"脂解↓ + 生酮↓",d:"酮体不升高 → 低酮性低血糖。"},
+  {t:"交感 + 神经低血糖症状",d:"出汗、心悸、头晕、意识障碍。"}
+ ],
+ labs:[
+  {k:"血糖",v:"反复空腹/饥饿时 < 3.0 mmol/L（低血糖）"},
+  {k:"血胰高血糖素",v:"低或升糖刺激后仍反应不足"},
+  {k:"酮体",v:"低酮（不升高，与 DKA 相反）"},
+  {k:"胰岛素",v:"无胰岛素瘤证据，胰岛素/葡萄糖比值不高"},
+  {k:"酸碱",v:"无代谢性酸中毒"}
+ ],
+ diff:[
+  {d:"胰岛素缺乏（DKA）",m:"高血糖 + 高酮 + 酸中毒",x:"方向相反：本案是低血糖、低酮、无酸中毒。"},
+  {d:"肾上腺素异常（过多）",m:"儿茶酚胺过多 → 阵发高血压 + 高血糖",x:"以交感兴奋、血糖升高为主，而非低血糖。"},
+  {d:"胰岛素瘤",m:"胰岛素过多 → 低血糖",x:"发作时胰岛素不被抑制、胰岛素/葡萄糖比值升高，与胰高血糖素缺乏不同。"}
+ ],
+ treatment:"频繁小餐、睡前生玉米淀粉（缓释碳水）预防低血糖；严重时胰高血糖素替代/注射，避免空腹与过量运动，纠正诱因。",
+ clues:[
+  {title:"第一轮 · 现场与化验",en:"Scene & Labs",cards:[
+   {q:"血糖",a:"反复空腹/饥饿时低血糖（< 3.0 mmol/L），进食后缓解。"},
+   {q:"酮体",a:"血酮/尿酮不升高，甚至偏低（低酮性）。"},
+   {q:"酸碱平衡",a:"通常无代谢性酸中毒。"},
+   {q:"交感症状",a:"发作时出汗、心悸、震颤、饥饿感。"},
+   {q:"神经症状",a:"头晕、乏力、视物模糊，严重时意识模糊（神经低血糖）。"},
+   {q:"诱因",a:"饥饿、空腹、运动、饮酒后更易发作。"}
+  ]},
+  {title:"第二轮 · 激素与机制",en:"Hormonal Mechanism",cards:[
+   {q:"总开关",a:"升糖的应急开关失灵：肝糖原分解与糖异生无法及时启动。"},
+   {q:"血糖来源不足",a:"肝糖原分解↓、糖异生↓，空腹时肝葡萄糖输出不足。"},
+   {q:"反调节失衡",a:"升糖激素作用不足，胰岛素作用未被有效对抗，外周持续摄取/储存葡萄糖。"},
+   {q:"低酮原因",a:"促脂解/生酮的激素信号缺失 → 低酮性低血糖。"},
+   {q:"应激表现",a:"低血糖诱发交感神经兴奋：出汗、心悸、震颤。"},
+   {q:"神经受损",a:"葡萄糖是脑的主要燃料，持续低血糖导致神经症状。"}
+  ]},
+  {title:"第三轮 · 鉴别与排除",en:"Differential",cards:[
+   {q:"胰岛素瘤",a:"胰岛素过多 → 低血糖，但发作时胰岛素不被抑制、胰岛素/葡萄糖比值升高。"},
+   {q:"肾上腺皮质功能不全",a:"皮质醇缺乏：低血糖 + 低血压 + 皮肤色素沉着。"},
+   {q:"糖原贮积症",a:"低血糖 + 肝大 + 乳酸/高脂血症，多在儿童期起病。"},
+   {q:"脂肪酸氧化障碍",a:"亦为低酮性低血糖，但常有肝大、心肌/骨骼肌症状、代谢性酸中毒。"},
+   {q:"酒精性低血糖",a:"大量饮酒抑制肝糖异生，有明确诱因。"},
+   {q:"外源性胰岛素/磺脲类",a:"高胰岛素性低血糖，可测药物/胰岛素水平。"}
+  ]},
+  {title:"第四轮 · 三位激素嫌疑人",en:"Three Hormone Suspects",cards:[
+   {q:"胰岛素",a:"胰岛素缺乏时，合成关闭、分解开放——典型表现为高血糖、酮症与酸中毒。"},
+   {q:"胰高血糖素",a:"胰高血糖素缺乏时，升糖应急失灵——典型表现为空腹低血糖、低酮。"},
+   {q:"肾上腺素",a:"肾上腺素过多时，交感应激——典型表现为阵发高血压与高血糖。"}
+  ]}
+ ],
+ roles:[
+  {r:"糖酵解执政官",p:"糖酵解 / PDH",e:"PFK-1、丙酮酸激酶、PDH",c:"血糖不足、糖供应受限；但酶本身无缺陷，低血糖源于上游激素失衡。"},
+  {r:"NADPH 铸币师",p:"糖原 / PPP",e:"糖原磷酸化酶、糖原合酶、G6PD",c:"胰高血糖素缺乏使糖原磷酸化酶不被激活 → 肝糖原动员不足。"},
+  {r:"脂焰执政官",p:"脂肪酸氧化 / 酮体",e:"HSL、CPT-I、酮体生成酶",c:"脂解与生酮减少 → 低酮性低血糖，与 DKA 的高酮相反。"},
+  {r:"脂库建筑师",p:"TAG / 胆固醇",e:"ACC、FAS、HMG-CoA 还原酶",c:"合成代谢相对正常，并非本案主要矛盾。"},
+  {r:"氮循环裁决者",p:"氨基酸 / 尿素",e:"转氨酶(PLP)、CPS-I",c:"糖异生底物动员不足，肝糖异生受限，加重低血糖。"},
+  {r:"核苷酸合成师",p:"嘌呤 / 嘧啶",e:"PRPP 酰胺转移酶、CPS-II",c:"与本案低血糖无直接因果，排除。"}
+ ]
+}
+};
 const GLOSSARY=[
  {en:"Acetyl-CoA",cn:"乙酰辅酶A",d:"糖、脂、氨基酸代谢的共同枢纽。"},
  {en:"TCA cycle",cn:"三羧酸循环",d:"线粒体中氧化乙酰-CoA、产生 NADH/FADH₂/GTP。"},
@@ -963,13 +1143,65 @@ const GLOSSARY=[
 ];
 
 /* ================= 状态与工具 ================= */
-const state={charId:"gly",mod:"tca",hormone:"ins",vote:null,tour:null};
+const state={charId:"gly",mod:"tca",hormone:"ins",vote:null,tour:null,q1:null,q2:null,scenario:"ins"};
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
 const modById=id=>MODULES.find(m=>m.id===id);
 const charById=id=>CHARACTERS.find(c=>c.id===id);
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2200);}
 function go(v){if(location.hash==="#/"+v){route();}else{location.hash="#/"+v;}}
+
+/* ================= 两套剧本 · 抉择与结局 ================= */
+const CHOICES={
+ ins:{t:"胰岛素缺乏",d:"高血糖 + 酮症 + 酸中毒（DKA）",ic:"💉",color:"#4ade80"},
+ glu:{t:"胰高血糖素缺乏",d:"反复空腹低血糖、低酮",ic:"🍬",color:"#fb923c"}
+};
+const scen=()=>SCENARIOS[state.scenario];
+const isCorrect=o=>o.type==="hormone"&&o.when===state.scenario;
+const sc=x=>(x&&typeof x==="object"&&!Array.isArray(x))?x[state.scenario]:x;
+function decisionHTML(key){
+ return Object.keys(CHOICES).map(id=>{
+  const o=CHOICES[id];
+  return `<button class="choice-btn ${state[key]===id?"on":""}" data-choice="${key}:${id}" type="button" style="--cc:${o.color}">
+    <span class="ci">${o.ic}</span><span class="ct"><b>${o.t}</b><i>${o.d}</i></span></button>`;
+ }).join("");
+}
+function leanSummary(){
+ return `<div class="lean-summary"><b>📜 指认提示</b>
+   <span>六位酶/通路只是“执行者”，真正的总开关是激素失衡。请结合四轮线索与你的抉择，判断三位激素嫌疑人（胰岛素、胰高血糖素、肾上腺素）中究竟是谁在作祟。</span>
+   <span class="hint">观察“代谢之城”当下的危机表现，反推是哪一把“总开关”失灵（演示可直接“一键揭晓真相”）。</span></div>`;
+}
+function choiceRecapHTML(){
+ const pick=key=>{const id=state[key];return id?`${CHOICES[id].ic} ${CHOICES[id].t}`:"—（未选择）";};
+ const S=scen();
+ const vp=()=>{const o=VOTE.find(x=>x.id===state.vote);return o?`${isCorrect(o)?"✔":"✗"} ${o.label}`:"—（未投票）";};
+ return `<div class="recap-grid">
+   <div class="recap"><b>① 剧本抉择</b><span>${pick("q1")}</span></div>
+   <div class="recap"><b>② 综合判断</b><span>${pick("q2")}</span></div>
+   <div class="recap"><b>③ 最终指认</b><span>${vp()}</span></div>
+   <div class="recap hl" style="--cc:${S.color}"><b>🎭 本剧本真相</b><span>${S.icon} ${S.culprit}</span></div>
+ </div>
+ <p class="small sub mt12">真相由主持人选定的剧本决定（胰岛素缺乏 / 胰高血糖素缺乏），不随玩家的抉择改变；你的抉择只用于记录推理过程、并检验是否命中真相。</p>`;
+}
+function renderScenarioUI(){
+ const row=$("#scenarioRow");
+ if(!row)return;
+ row.innerHTML=Object.keys(SCENARIOS).map(k=>{
+  const S=SCENARIOS[k];
+  return `<button class="scenario-btn ${state.scenario===k?"on":""}" data-scenario="${k}" style="--cc:${S.color}">
+    <span class="ci">${S.icon}</span><span><b>剧本${S.no===1?"一":"二"} · ${S.culprit}</b><i>${S.crisis}</i></span>
+  </button>`;
+ }).join("");
+}
+function renderCase(){
+ const el=$("#caseCard");
+ if(!el)return;
+ const S=scen();
+ const tc=t=>{return /高血糖|酮症|酸中毒/.test(t)?"red":(/低血糖|低酮|↓/.test(t)?"amber":"cyan");};
+ el.innerHTML=`<h3>📖 案件背景（${S.title}）</h3>
+   <p class="lead" style="margin-top:10px">${S.case}</p>
+   <div class="mt16" style="display:flex;gap:10px;flex-wrap:wrap">${S.tags.map(t=>`<span class="tag ${tc(t)}">${t}</span>`).join("")}</div>`;
+}
 
 const NAV=[
  ["home","首页"],["select","选角"],["script","剧本"],["map","通路图"],["reg","协同调控"],
@@ -1022,22 +1254,22 @@ function renderScript(){
 
   <div class="card sec-block">
     <div class="sec-title"><span class="ic">🎯</span><span>个人任务</span></div>
-    <p class="sub" style="font-size:14.3px"><span>${c.mission}</span></p>
+    <p class="sub" style="font-size:14.3px"><span>${sc(c.mission)}</span></p>
   </div>
 
   <div class="sec-block">
     <div class="sec-title"><span class="ic">🔒</span><span>隐藏秘密（点击翻开，仅本人可见）</span></div>
     <div class="flip" id="secretFlip">
       <button type="button"><span>🔓 翻开我的秘密</span><span class="arr">▾</span></button>
-      <div class="body"><div class="inner"><span>${c.secret}</span></div></div>
+      <div class="body"><div class="inner"><span>${sc(c.secret)}</span></div></div>
     </div>
   </div>
 
   <div class="sec-block">
-    <div class="sec-title"><span class="ic">🗂️</span><span>我的个人线索（${c.clues.length}）</span>
+    <div class="sec-title"><span class="ic">🗂️</span><span>我的个人线索（${sc(c.clues).length}）</span>
       <button class="btn btn-ghost" id="expandAllClues" data-action="expandClues" style="margin-left:auto;padding:6px 12px;font-size:12.5px">全部展开</button>
     </div>
-    ${c.clues.map((cl,i)=>{const[k,lab]=kindMap[cl.k];return `
+    ${sc(c.clues).map((cl,i)=>{const[k,lab]=kindMap[cl.k];return `
     <div class="flip clue-flip">
       <button type="button"><span><span class="clue-kind ${k}">${lab}</span> &nbsp;${cl.t}</span><span class="arr">▾</span></button>
       <div class="body"><div class="inner"><span>${cl.d}</span></div></div>
@@ -1050,9 +1282,15 @@ function renderScript(){
       <div class="know-row"><span class="k">${k.k}</span><span>${k.v}</span></div>`).join("")}
   </div>
 
+  <div class="card sec-block" style="border-color:rgba(255,200,87,.4)">
+    <div class="sec-title"><span class="ic">⚖️</span><span>抉择 ① · 你的初步判断</span></div>
+    <p class="small sub">结合本角色秘密与线索，你更怀疑哪种激素缺乏？（记录你的推理，可随时回来修改）</p>
+    <div class="choice-row mt12">${decisionHTML("q1")}</div>
+  </div>
+
   <div style="display:flex;gap:12px;flex-wrap:wrap">
     <button class="btn btn-ghost" data-go="clues">查看公共线索</button>
-    <button class="btn btn-primary" data-go="vote">去投票指认 →</button>
+    <button class="btn btn-primary" data-go="vote">去综合判断与投票 →</button>
   </div>`;
 }
 
@@ -1142,7 +1380,8 @@ function renderLinks(){
 
 /* ================= 线索 ================= */
 function renderClues(){
- $("#clueBody").innerHTML=CLUE_ROUNDS.map((r,i)=>`
+ const S=scen();
+ $("#clueBody").innerHTML=S.clues.map((r,i)=>`
   <div class="round-head"><span class="round-badge">${i+1}</span>
    <div><h3><span>${r.title}</span></h3><div class="small muted"><span>${r.en}</span></div></div></div>
   <div class="clue-grid">
@@ -1152,12 +1391,17 @@ function renderClues(){
       <div class="a"><span>${c.a}</span></div>
       <span class="flip-hint">点击翻面 ▾</span>
     </div>`).join("")}
-  </div>`).join("");
+  </div>`).join("")+`
+  <div class="card mt24" style="border-color:rgba(255,200,87,.4)">
+    <div class="sec-title"><span class="ic">⚖️</span><span>抉择 ② · 综合判断</span></div>
+    <p class="small sub">综合上述线索，你判定是哪一种激素缺乏？（记录你的推理，可随时回来修改）</p>
+    <div class="choice-row mt12">${decisionHTML("q2")}</div>
+  </div>`;
 }
 
 /* ================= 投票 ================= */
 function renderVote(){
- $("#voteBody").innerHTML=VOTE.map(o=>`
+ $("#voteBody").innerHTML=leanSummary()+VOTE.map(o=>`
   <button class="vote-opt ${state.vote===o.id?"sel":""}" data-vote="${o.id}" type="button">
     <span class="radio"></span>
     <span><h4><span>${o.label}</span></h4><p><span>${o.desc}</span></p></span>
@@ -1167,28 +1411,40 @@ function renderVote(){
 }
 function showVerdict(id){
  const o=VOTE.find(x=>x.id===id);
+ const S=scen();
+ const ok=isCorrect(o);
  const v=$("#verdict");
- v.className="verdict show "+(o.correct?"good":"bad");
+ v.className="verdict show "+(ok?"good":"bad");
  v.innerHTML=`
-  <h3 style="color:${o.correct?"#86efac":"#fda4af"}">${o.correct?"✅ 推理正确：真凶是激素总开关失衡":"❌ 这个选项不是最终答案"}</h3>
+  <h3 style="color:${ok?"#86efac":"#fda4af"}">${ok?`✅ 命中真相：本剧本真凶正是「${o.label}」`:(o.type==="hormone"?`❌ 你指认了「${o.label}」，但这不是本剧本的真相`:"❌ 这是「执行者」或误判，不是最终答案")}</h3>
   <p class="sub mt8"><span>${o.explain}</span></p>
+  ${!ok?`<p class="small sub mt8">💡 本剧本真相是「${S.culprit}」（${S.crisis}）——去「完整复盘与结局」查看完整机制。</p>`:""}
   <hr class="sep">
-  <h4 style="margin-bottom:10px"><span>完整解析（每个选项为何是/不是）</span></h4>
-  ${VOTE.map(x=>`<div style="padding:9px 0;border-bottom:1px dashed var(--line)">
-    <b style="color:${x.correct?"#86efac":"#d6c8ff"}"><span>${x.correct?"✔ ":"· "}${x.label}</span></b>
-    <div class="small sub mt8"><span>${x.explain}</span></div></div>`).join("")}
-  <div class="mt16"><button class="btn btn-primary" data-go="ending">查看完整复盘 →</button></div>`;
+  <h4 style="margin-bottom:10px"><span>完整解析（每个选项为何是/不是本剧本真相）</span></h4>
+  ${VOTE.map(x=>{const c=isCorrect(x);return `<div style="padding:9px 0;border-bottom:1px dashed var(--line)">
+    <b style="color:${c?"#86efac":"#d6c8ff"}"><span>${c?"✔ ":"· "}${x.label}</span></b>
+    <div class="small sub mt8"><span>${x.explain}</span></div></div>`;}).join("")}
+  <div class="mt16"><button class="btn btn-primary" data-go="ending">查看完整复盘与结局 →</button></div>`;
 }
 
 /* ================= 结局 ================= */
 function renderEnding(){
- $("#truthText").innerHTML=TRUTH.map(p=>`<span style="display:block;margin-bottom:10px">${p}</span>`).join("");
- $("#timelineBody").innerHTML=TIMELINE.map(t=>`
-  <div class="tl-item"><b><span>${t.t}</span></b><div class="small sub"><span>${t.d}</span></div></div>`).join("");
- $("#roleTable").innerHTML=ROLE_TABLE.map(r=>`
-  <tr><td><b><span>${r.r}</span></b></td><td><span>${r.p}</span></td><td class="small"><span>${r.e}</span></td><td class="small sub"><span>${r.c}</span></td></tr>`).join("");
- $("#diffBody").innerHTML=DIFF.map(d=>`
+ const S=scen();
+ const t=$("#endingTitle");
+ t.textContent=`${S.icon} 结局 · ${S.culprit}作祟：${S.title}`;
+ t.style.color=S.color;
+ $("#verdictText").innerHTML=`<b style="color:${S.color}">🎭 本剧本真相：${S.culprit}（${S.crisis}）</b>`;
+ $("#truthText").innerHTML=S.truth.map(p=>`<span style="display:block;margin-bottom:10px">${p}</span>`).join("");
+ $("#timelineBody").innerHTML=S.timeline.map(x=>`
+  <div class="tl-item"><b><span>${x.t}</span></b><div class="small sub"><span>${x.d}</span></div></div>`).join("");
+ $("#treatmentText").textContent=S.treatment;
+ $("#labsBody").innerHTML=S.labs.map(l=>`
+  <tr><td><b><span>${l.k}</span></b></td><td class="small sub"><span>${l.v}</span></td></tr>`).join("");
+ $("#choiceRecap").innerHTML=choiceRecapHTML();
+ $("#diffBody").innerHTML=S.diff.map(d=>`
   <tr><td><b><span>${d.d}</span></b></td><td class="small"><span>${d.m}</span></td><td class="small sub"><span>${d.x}</span></td></tr>`).join("");
+ $("#roleTable").innerHTML=S.roles.map(r=>`
+  <tr><td><b><span>${r.r}</span></b></td><td><span>${r.p}</span></td><td class="small"><span>${r.e}</span></td><td class="small sub"><span>${r.c}</span></td></tr>`).join("");
  $("#glossaryBody").innerHTML=GLOSSARY.map(g=>`
   <div><b><span>${g.en}</span></b> <span class="sub">${g.cn}</span><div class="tiny muted mt8"><span>${g.d}</span></div></div>`).join("");
 }
@@ -1197,14 +1453,14 @@ function renderEnding(){
 const TOUR=[
  {v:"home",sel:".hero",t:"开场：这是“乙酰-CoA 失踪案”。3 分钟演示只走剧本杀主线，通路、调控与互联都在顶部导航。"},
  {v:"select",sel:"#charGrid",t:"第一步：6 位执政官自由选择，也可随机分配；每位对应一个代谢板块。"},
- {v:"script",sel:".script-head",t:"第二步：角色剧本含公开身份、个人任务、隐藏秘密、个人线索与中英考点。"},
+ {v:"script",sel:".script-head",t:"第二步：角色剧本含公开身份、个人任务、隐藏秘密、个人线索与中英考点；末尾可做「抉择①」初步判断。"},
  {v:"script",sel:"#secretFlip",t:"秘密默认折叠，点击即可翻开——剧本杀的沉浸感来自“只给本人看”。",after:()=>{const f=$("#secretFlip");if(f)f.classList.add("open");}},
  {v:"map",sel:"#mapBody",t:"第三步：完整通路图。点击任意反应行，展开酶、辅酶、能量与临床考点；左侧可切换八大模块与 TCA 中枢。",after:()=>{state.mod="ket";renderMap();const first=$("#mapBody .step-btn");if(first)first.parentElement.classList.add("open");}},
  {v:"map",sel:".mod-tabs",t:"演示时可切到“酮体与奇数链”或“氨基酸/尿素”，对应案件关键线索。"},
- {v:"clues",sel:"#clueBody",t:"第四步：三轮公共线索（现场化验→激素机制→鉴别诊断），点击卡片翻面。"},
- {v:"vote",sel:"#voteBody",t:"第五步：投票指认。注意：酮体、PDH、尿素循环都只是“执行者”，真正的总开关是激素失衡。"},
- {v:"vote",sel:"#submitVote",t:"可直接点“一键揭晓真相”，展示 DKA 机制与逐项解析。"},
- {v:"ending",sel:"#truthText",t:"第六步：复盘含真相时间线、六角色对照表、鉴别诊断与中英术语。"}
+ {v:"clues",sel:"#clueBody",t:"第四步：四轮公共线索（现场化验→激素机制→鉴别诊断→三位激素嫌疑人），点击卡片翻面；末尾做「抉择②」。"},
+ {v:"vote",sel:"#voteBody",t:"第五步：投票指认。注意：酮体、PDH、尿素循环都只是“执行者”，真正的总开关是胰岛素、肾上腺素、胰高血糖素三位激素嫌疑人。"},
+ {v:"vote",sel:"#submitVote",t:"可直接点“一键揭晓真相”，揭示本剧本的真相（胰岛素缺乏 / 胰高血糖素缺乏）。"},
+ {v:"ending",sel:"#truthText",t:"第六步：复盘含本剧本真相、你的抉择回放、化验特征、鉴别诊断与中英术语。"}
 ];
 let tourTimer=null;
 function startTour(){
@@ -1254,6 +1510,10 @@ document.addEventListener("click",e=>{
  if(horEl){state.hormone=horEl.dataset.hormone;renderReg();return;}
  const voteEl=e.target.closest("[data-vote]");
  if(voteEl){state.vote=voteEl.dataset.vote;renderVote();return;}
+ const choiceEl=e.target.closest("[data-choice]");
+ if(choiceEl){const p=choiceEl.dataset.choice.split(":");state[p[0]]=p[1];if(p[0]==="q1")renderScript();else if(p[0]==="q2")renderClues();return;}
+ const scenEl=e.target.closest("[data-scenario]");
+ if(scenEl){state.scenario=scenEl.dataset.scenario;state.vote=null;state.q1=null;state.q2=null;renderScenarioUI();renderCase();toast("已选定："+scen().title);return;}
  const clueEl=e.target.closest("[data-clue]");
  if(clueEl){clueEl.classList.toggle("open");return;}
  const flipBtn=e.target.closest(".flip>button");
@@ -1266,7 +1526,8 @@ document.addEventListener("click",e=>{
   if(a==="random"){state.charId=CHARACTERS[Math.floor(Math.random()*CHARACTERS.length)].id;renderSelect();toast("已随机分配："+charById(state.charId).code);}
   if(a==="expandClues"){$$(".clue-flip").forEach(f=>f.classList.add("open"));}
   if(a==="submitVote"){if(!state.vote){toast("请先选择一个选项");return;}showVerdict(state.vote);}
-  if(a==="reveal"){state.vote="truth";renderVote();showVerdict("truth");}
+  if(a==="reveal"){state.vote=state.scenario;renderVote();showVerdict(state.scenario);}
+  if(a==="reset"){state.charId="gly";state.mod="tca";state.hormone="ins";state.vote=null;state.q1=null;state.q2=null;toast("已重置抉择与指认（保留当前剧本）");go("home");}
   if(a==="tour"){startTour();}
   if(a==="tourNext"){clearInterval(tourTimer);tourNext();}
   if(a==="tourPrev"){clearInterval(tourTimer);tourPrev();}
@@ -1286,7 +1547,10 @@ $("#tourExit").dataset.action="tourExit";
 
 window.addEventListener("hashchange",route);
 renderNav();
+renderScenarioUI();
+renderCase();
 if(!location.hash){location.hash="#/home";}else{route();}
+
 </script>
 </body>
 </html>
